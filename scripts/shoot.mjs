@@ -10,8 +10,9 @@ if (!url) {
 }
 
 const outputDir = path.resolve("screenshots");
-
 fs.mkdirSync(outputDir, { recursive: true });
+
+const screenshotPath = path.join(outputDir, "website.png");
 
 const browser = await chromium.launch({
   headless: true
@@ -43,8 +44,11 @@ try {
     timeout: 60000
   });
 
-  console.log("HTTP status:", response?.status());
-  console.log("Final URL:", page.url());
+  if (!response || !response.ok()) {
+    throw new Error(
+      `Website returned HTTP ${response?.status()}`
+    );
+  }
 
   await page.locator("body").waitFor({
     state: "visible",
@@ -54,11 +58,24 @@ try {
   await page.waitForLoadState("networkidle", {
     timeout: 20000
   }).catch(() => {
-    console.log("Network did not become idle.");
+    console.log("Network idle timeout.");
   });
 
   await page.evaluate(async () => {
     await document.fonts.ready;
+
+    const images = Array.from(document.images);
+
+    await Promise.all(
+      images.map(image => {
+        if (image.complete) return Promise.resolve();
+
+        return new Promise(resolve => {
+          image.addEventListener("load", resolve, { once: true });
+          image.addEventListener("error", resolve, { once: true });
+        });
+      })
+    );
   });
 
   await page.waitForTimeout(3000);
@@ -70,27 +87,35 @@ try {
     height: document.documentElement.scrollHeight
   }));
 
-  console.log(
-    "PAGE INFO:",
-    JSON.stringify(pageInfo, null, 2)
-  );
+  console.log("PAGE INFO:", JSON.stringify(pageInfo, null, 2));
 
   if (!pageInfo.text.trim()) {
     throw new Error("Website appears empty.");
   }
 
-  const screenshotPath = path.join(
-    outputDir,
-    "website.png"
-  );
-
   await page.screenshot({
     path: screenshotPath,
-    fullPage: false,
+    fullPage: true,
     animations: "disabled",
     type: "png"
   });
 
+  const fileBuffer = fs.readFileSync(screenshotPath);
+
+  const pngSignature = Buffer.from([
+    0x89, 0x50, 0x4E, 0x47,
+    0x0D, 0x0A, 0x1A, 0x0A
+  ]);
+
+  if (
+    fileBuffer.length < 1000 ||
+    !fileBuffer.subarray(0, 8).equals(pngSignature)
+  ) {
+    throw new Error("Generated PNG file is invalid.");
+  }
+
+  console.log("Screenshot successfully verified.");
+  console.log("Screenshot size:", fileBuffer.length, "bytes");
   console.log("Screenshot saved:", screenshotPath);
 
 } finally {
