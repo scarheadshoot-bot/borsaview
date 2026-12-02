@@ -6,7 +6,7 @@ const sections = [
   {
     title: "ابدأ التداول الآن",
     href: "/start-trading",
-    image: "/images/start-trading.png",
+    image: "/images/Add%20start%20trading%20button",
   },
   {
     title: "أخبار",
@@ -142,7 +142,7 @@ export default async function HomePage({
               href="/academy"
               className="border border-white/40 px-8 py-4 text-white transition hover:border-[#D7B65F] hover:text-[#D7B65F]"
             >
-              {isArabic ? "أكاديمية التداول" : "Explore Academy"}
+              {isArabic ? "دليلك إلى البورصة" : "Explore Academy"}
             </Link>
 
           </div>
