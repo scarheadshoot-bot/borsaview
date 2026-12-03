@@ -3,7 +3,23 @@
 
 import { useMemo, useState } from "react";
 
-import books from "@/data/books";
+type BookCategory =
+  | "money"
+  | "management"
+  | "trading"
+  | "psychology";
+
+type Book = {
+  id: string;
+  title: string;
+  author: string;
+  category: BookCategory;
+  cover: string;
+  file: string;
+};
+
+// أضف الكتب هنا عند الحاجة
+const books: Book[] = [];
 
 const categories = [
   { id: "all", ar: "جميع الكتب", en: "All Books" },
@@ -11,6 +27,15 @@ const categories = [
   { id: "management", ar: "إدارة المال", en: "Money Management" },
   { id: "trading", ar: "التداول", en: "Trading" },
   { id: "psychology", ar: "علم النفس", en: "Psychology" },
+] as const;
+
+const famousTraders = [
+  { en: "Jesse Livermore", ar: "جيسي ليفرمور" },
+  { en: "George Soros", ar: "جورج سوروس" },
+  { en: "Warren Buffett", ar: "وارن بافيت" },
+  { en: "Benjamin Graham", ar: "بنجامين غراهام" },
+  { en: "Ray Dalio", ar: "راي داليو" },
+  { en: "Paul Tudor Jones", ar: "بول تيودور جونز" },
 ];
 
 export default function AcademyLibrary({
@@ -20,18 +45,20 @@ export default function AcademyLibrary({
 }) {
   const isArabic = locale === "ar";
 
-  const [category, setCategory] = useState("all");
+  const [category, setCategory] = useState<string>("all");
   const [search, setSearch] = useState("");
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
 
   const filteredBooks = useMemo(() => {
-    return books.filter((book) => {
+    return books.filter((book: Book) => {
       const matchesCategory =
         category === "all" || book.category === category;
 
+      const query = search.toLowerCase();
+
       const matchesSearch =
-        book.title.toLowerCase().includes(search.toLowerCase()) ||
-        book.author.toLowerCase().includes(search.toLowerCase());
+        book.title.toLowerCase().includes(query) ||
+        book.author.toLowerCase().includes(query);
 
       return matchesCategory && matchesSearch;
     });
@@ -66,6 +93,7 @@ export default function AcademyLibrary({
             <h2 className="text-2xl font-semibold text-[#D8B66A]">
               {isArabic ? "مكتبة الكتب" : "Book Library"}
             </h2>
+
             <p className="mt-2 text-sm text-gray-400">
               {isArabic
                 ? "مجموعة من الكتب والمراجع المالية"
@@ -74,8 +102,7 @@ export default function AcademyLibrary({
           </div>
 
           <span className="text-sm text-gray-400">
-            {filteredBooks.length}{" "}
-            {isArabic ? "كتاب" : "Books"}
+            {filteredBooks.length} {isArabic ? "كتاب" : "Books"}
           </span>
         </div>
 
@@ -85,7 +112,9 @@ export default function AcademyLibrary({
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={
-            isArabic ? "ابحث عن كتاب أو مؤلف..." : "Search books or authors..."
+            isArabic
+              ? "ابحث عن كتاب أو مؤلف..."
+              : "Search books or authors..."
           }
           className="mb-6 w-full rounded-lg border border-[#705A35] bg-black/30 px-4 py-3 text-white outline-none placeholder:text-gray-500 focus:border-[#D8B66A]"
         />
@@ -110,7 +139,7 @@ export default function AcademyLibrary({
         {/* Books Grid */}
         {filteredBooks.length > 0 ? (
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {filteredBooks.map((book) => (
+            {filteredBooks.map((book: Book) => (
               <button
                 key={book.id}
                 onClick={() => setSelectedBook(book)}
@@ -139,7 +168,9 @@ export default function AcademyLibrary({
             <div className="mb-4 text-4xl text-[#D8B66A]">▤</div>
 
             <h3 className="text-lg text-[#D8B66A]">
-              {isArabic ? "المكتبة بانتظار كتبها" : "Library awaiting books"}
+              {isArabic
+                ? "المكتبة بانتظار كتبها"
+                : "Library awaiting books"}
             </h3>
 
             <p className="mt-2 text-sm text-gray-400">
@@ -154,7 +185,9 @@ export default function AcademyLibrary({
       {/* Trading Strategies */}
       <section className="mb-20">
         <h2 className="mb-3 text-2xl font-semibold text-[#D8B66A]">
-          {isArabic ? "أهم استراتيجيات التداول" : "Key Trading Strategies"}
+          {isArabic
+            ? "أهم استراتيجيات التداول"
+            : "Key Trading Strategies"}
         </h2>
 
         <p className="mb-8 text-sm text-gray-400">
@@ -166,8 +199,11 @@ export default function AcademyLibrary({
         <div className="grid gap-5 md:grid-cols-2">
           <article className="rounded-xl border border-[#705A35] bg-black/25 p-7 transition hover:border-[#D8B66A]">
             <h3 className="mb-3 text-xl text-[#D8B66A]">
-              {isArabic ? "الاستراتيجيات الفنية" : "Technical Strategies"}
+              {isArabic
+                ? "الاستراتيجيات الفنية"
+                : "Technical Strategies"}
             </h3>
+
             <p className="text-sm leading-7 text-gray-300">
               {isArabic
                 ? "استراتيجيات تعتمد على حركة السعر والرسوم البيانية والمؤشرات الفنية."
@@ -177,8 +213,11 @@ export default function AcademyLibrary({
 
           <article className="rounded-xl border border-[#705A35] bg-black/25 p-7 transition hover:border-[#D8B66A]">
             <h3 className="mb-3 text-xl text-[#D8B66A]">
-              {isArabic ? "استراتيجيات التحليل الأساسي" : "Fundamental Strategies"}
+              {isArabic
+                ? "استراتيجيات التحليل الأساسي"
+                : "Fundamental Strategies"}
             </h3>
+
             <p className="text-sm leading-7 text-gray-300">
               {isArabic
                 ? "أساليب تعتمد على البيانات الاقتصادية والأخبار والسياسات النقدية وظروف السوق."
@@ -191,7 +230,9 @@ export default function AcademyLibrary({
       {/* Famous Traders */}
       <section className="border-t border-[#705A35]/50 pt-12">
         <h2 className="mb-4 text-2xl font-semibold text-[#D8B66A]">
-          {isArabic ? "أعلام الأسواق المالية" : "Figures of Financial Markets"}
+          {isArabic
+            ? "أعلام الأسواق المالية"
+            : "Figures of Financial Markets"}
         </h2>
 
         <p className="mb-6 text-sm text-gray-400">
@@ -201,23 +242,17 @@ export default function AcademyLibrary({
         </p>
 
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-          {[
-            ["Jesse Livermore", "جيسي ليفرمور"],
-            ["George Soros", "جورج سوروس"],
-            ["Warren Buffett", "وارن بافيت"],
-            ["Benjamin Graham", "بنجامين غراهام"],
-            ["Ray Dalio", "راي داليو"],
-            ["Paul Tudor Jones", "بول تيودور جونز"],
-          ].map(([en, ar]) => (
+          {famousTraders.map((trader) => (
             <div
-              key={en}
+              key={trader.en}
               className="rounded-lg border border-[#705A35]/60 bg-black/20 p-5"
             >
               <h3 className="text-sm font-medium text-[#D8B66A]">
-                {isArabic ? ar : en}
+                {isArabic ? trader.ar : trader.en}
               </h3>
+
               <p className="mt-1 text-xs text-gray-400">
-                {isArabic ? en : ar}
+                {isArabic ? trader.en : trader.ar}
               </p>
             </div>
           ))}
@@ -232,6 +267,7 @@ export default function AcademyLibrary({
               <h3 className="font-semibold text-[#D8B66A]">
                 {selectedBook.title}
               </h3>
+
               <p className="text-xs text-gray-400">
                 {selectedBook.author}
               </p>
