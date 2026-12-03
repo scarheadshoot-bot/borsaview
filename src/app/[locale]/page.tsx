@@ -13,41 +13,13 @@ export default async function HomePage({
   const isArabic = locale === "ar";
 
   const navigation = [
-    {
-      ar: "الرئيسية",
-      en: "Home",
-      href: "/",
-    },
-    {
-      ar: "الأسواق",
-      en: "Markets",
-      href: "/markets",
-    },
-    {
-      ar: "الذهب",
-      en: "Gold",
-      href: "/gold",
-    },
-    {
-      ar: "العملات",
-      en: "Currencies",
-      href: "/currencies",
-    },
-    {
-      ar: "الأخبار والتحليلات",
-      en: "News & Analysis",
-      href: "/news",
-    },
-    {
-      ar: "أكاديمية التداول",
-      en: "Trading Academy",
-      href: "/academy",
-    },
-    {
-      ar: "الاقتصاد",
-      en: "Economy",
-      href: "/economy",
-    },
+    { ar: "الرئيسية", en: "Home", href: "/" },
+    { ar: "الأسواق", en: "Markets", href: "/markets" },
+    { ar: "الذهب", en: "Gold", href: "/gold" },
+    { ar: "العملات", en: "Currencies", href: "/currencies" },
+    { ar: "الأخبار والتحليلات", en: "News & Analysis", href: "/news" },
+    { ar: "أكاديمية التداول", en: "Trading Academy", href: "/academy" },
+    { ar: "الاقتصاد", en: "Economy", href: "/economy" },
   ];
 
   const sections = [
@@ -91,8 +63,6 @@ export default async function HomePage({
       <header className="relative z-20 border-b border-[#D7B65F]/20 bg-black/95">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
 
-          {/* LOGO ICON */}
-
           <Link
             href="/"
             className="flex shrink-0 items-center gap-2"
@@ -108,7 +78,7 @@ export default async function HomePage({
             </span>
           </Link>
 
-          {/* NAVIGATION LINKS */}
+          {/* DESKTOP NAVIGATION */}
 
           <nav className="hidden items-center gap-5 lg:flex">
             {navigation.map((item) => (
@@ -131,20 +101,6 @@ export default async function HomePage({
             {isArabic ? "English" : "العربية"}
           </Link>
         </div>
-
-        {/* MOBILE NAVIGATION */}
-
-        <nav className="flex gap-5 overflow-x-auto border-t border-white/5 px-5 py-3 lg:hidden">
-          {navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="shrink-0 whitespace-nowrap text-xs text-gray-300 transition hover:text-[#D7B65F]"
-            >
-              {isArabic ? item.ar : item.en}
-            </Link>
-          ))}
-        </nav>
       </header>
 
       {/* HERO SECTION */}
@@ -158,17 +114,13 @@ export default async function HomePage({
           backgroundPosition: "center",
         }}
       >
-        {/* DARK OVERLAY */}
-
         <div className="absolute inset-0 bg-black/75" />
 
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-[#050505]" />
 
-        {/* HERO CONTENT */}
-
         <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 py-16 lg:grid-cols-2 lg:gap-12">
 
-          {/* LARGE LOGO */}
+          {/* LOGO */}
 
           <div className="flex items-center justify-center">
             <img
@@ -236,8 +188,6 @@ export default async function HomePage({
 
       <section className="mx-auto max-w-6xl px-5 py-20">
 
-        {/* SECTION TITLE */}
-
         <div
           className={`mb-12 ${
             isArabic ? "text-right" : "text-left"
@@ -260,21 +210,21 @@ export default async function HomePage({
           </p>
         </div>
 
-        {/* BUTTON GRID */}
+        {/* UNIFIED BUTTON SIZES */}
 
-        <div className="mx-auto grid max-w-5xl grid-cols-1 items-center justify-items-center gap-x-10 gap-y-12 sm:grid-cols-2 sm:gap-y-14">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 justify-items-center gap-x-10 gap-y-12 sm:grid-cols-2 sm:gap-y-14">
 
           {sections.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-label={isArabic ? item.title : item.english}
-              className="group flex w-full max-w-[540px] items-center justify-center transition duration-300 hover:-translate-y-1"
+              className="group flex h-[135px] w-full max-w-[420px] items-center justify-center transition duration-300 hover:-translate-y-1"
             >
               <img
                 src={item.image}
                 alt={isArabic ? item.title : item.english}
-                className="h-auto max-h-[145px] w-full object-contain drop-shadow-[0_8px_15px_rgba(0,0,0,0.5)] transition duration-300 group-hover:drop-shadow-[0_0_15px_rgba(215,182,95,0.25)]"
+                className="h-[115px] w-full object-fill drop-shadow-[0_8px_15px_rgba(0,0,0,0.5)] transition duration-300 group-hover:drop-shadow-[0_0_15px_rgba(215,182,95,0.25)]"
               />
             </Link>
           ))}
@@ -282,7 +232,7 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* CONTACT SECTION */}
+      {/* INVESTMENT JOURNEY */}
 
       <section className="border-y border-[#D7B65F]/15 bg-[#0B0B0B] px-6 py-20 text-center">
 
@@ -292,22 +242,10 @@ export default async function HomePage({
 
         <h2 className="text-3xl font-bold md:text-4xl">
           {isArabic
-            ? "ابدأ رحلة اكتشافك"
-            : "Begin Your Journey"}
+            ? "ابدأ رحلة استثمارية"
+            : "Begin Your Investment Journey"}
         </h2>
 
-        <p className="mx-auto mt-5 max-w-xl text-sm leading-8 text-gray-400">
-          {isArabic
-            ? "للاستفسارات والتواصل، يمكنك زيارة صفحة التواصل واختيار الوسيلة المناسبة."
-            : "For inquiries, visit our contact page and choose your preferred method."}
-        </p>
-
-        <Link
-          href="/contact"
-          className="mt-8 inline-block border border-[#D7B65F] bg-[#D7B65F] px-9 py-3 text-sm font-semibold text-black transition hover:bg-[#E8CE87]"
-        >
-          {isArabic ? "تواصل معنا" : "Contact Us"}
-        </Link>
       </section>
 
       {/* FOOTER */}
