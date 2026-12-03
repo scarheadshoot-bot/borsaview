@@ -1,6 +1,6 @@
 
 import { setRequestLocale } from "next-intl/server";
-import Link from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import TradingViewChart from "@/components/TradingViewChart";
 
 type Props = {
@@ -87,19 +87,16 @@ export default async function MarketsPage({ params }: Props) {
       dir={isArabic ? "rtl" : "ltr"}
       className="min-h-screen bg-[#050505] text-white"
     >
-      {/* Background */}
       <div className="fixed inset-0 -z-0">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-20"
           style={{
-            backgroundImage:
-              "url('/images/Add%20background-main.png')",
+            backgroundImage: "url('/images/Add%20background-main.png')",
           }}
         />
         <div className="absolute inset-0 bg-black/85" />
       </div>
 
-      {/* Header */}
       <header className="relative z-10 border-b border-[#b99a50]/20 bg-black/80">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 py-5 md:flex-row">
           <Link href="/" className="shrink-0">
@@ -135,7 +132,6 @@ export default async function MarketsPage({ params }: Props) {
         </div>
       </header>
 
-      {/* Page Intro */}
       <section className="relative z-10 mx-auto max-w-7xl px-5 pb-12 pt-16 text-center">
         <p className="mb-4 text-xs font-semibold tracking-[0.35em] text-[#c5a45b]">
           BORSAVIEW — MARKET WATCH
@@ -154,7 +150,6 @@ export default async function MarketsPage({ params }: Props) {
         </p>
       </section>
 
-      {/* Gold Section */}
       <section className="relative z-10 mx-auto max-w-6xl px-5 pb-12">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -193,12 +188,10 @@ export default async function MarketsPage({ params }: Props) {
         </p>
       </section>
 
-      {/* Divider */}
       <div className="relative z-10 mx-auto max-w-6xl px-5">
         <div className="h-px bg-gradient-to-r from-transparent via-[#b99a50]/50 to-transparent" />
       </div>
 
-      {/* Forex Intro */}
       <section className="relative z-10 mx-auto max-w-7xl px-5 pb-8 pt-12">
         <p className="mb-3 text-xs tracking-widest text-[#c5a45b]">
           GLOBAL CURRENCY MARKET
@@ -215,7 +208,6 @@ export default async function MarketsPage({ params }: Props) {
         </p>
       </section>
 
-      {/* Currency Charts */}
       <section className="relative z-10 mx-auto max-w-7xl px-5 pb-16">
         <div className="grid grid-cols-1 gap-7 md:grid-cols-2">
           {marketSections.map((market) => (
@@ -230,9 +222,7 @@ export default async function MarketsPage({ params }: Props) {
                   </p>
 
                   <h3 className="text-lg font-semibold text-white">
-                    {isArabic
-                      ? market.title
-                      : market.symbol}
+                    {isArabic ? market.title : market.symbol}
                   </h3>
                 </div>
 
@@ -265,7 +255,6 @@ export default async function MarketsPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Disclaimer */}
       <section className="relative z-10 mx-auto max-w-6xl px-5 pb-16">
         <div className="rounded-lg border border-[#b99a50]/20 bg-[#111]/80 px-5 py-5">
           <h3 className="mb-3 text-sm font-semibold text-[#d4b46a]">
@@ -280,7 +269,6 @@ export default async function MarketsPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Footer */}
       <footer className="relative z-10 border-t border-[#b99a50]/20 bg-black/90">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-7 text-center md:flex-row">
           <img
