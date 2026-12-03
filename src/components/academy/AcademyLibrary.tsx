@@ -3,24 +3,7 @@
 
 import { useMemo, useState } from "react";
 
-type Book = {
-  title: string;
-  author: string;
-  category: string;
-  cover: string;
-  file: string;
-};
-
-const books: Book[] = [
-  // أضف الكتب هنا بعد رفع ملفاتها وأغلفتها
-  // {
-  //   title: "اسم الكتاب",
-  //   author: "اسم المؤلف",
-  //   category: "money",
-  //   cover: "/books/covers/book-1.jpg",
-  //   file: "/books/money/book-1.pdf",
-  // },
-];
+import books from "@/data/books";
 
 const categories = [
   { id: "all", ar: "جميع الكتب", en: "All Books" },
@@ -129,7 +112,7 @@ export default function AcademyLibrary({
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {filteredBooks.map((book) => (
               <button
-                key={book.file}
+                key={book.id}
                 onClick={() => setSelectedBook(book)}
                 className="group text-right"
               >
