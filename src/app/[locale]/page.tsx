@@ -29,6 +29,7 @@ export default async function HomePage({
       image: "/images/news.png",
       href: "/news",
       scale: 0.92,
+      number: "01",
     },
     {
       title: "السوق الآن",
@@ -36,6 +37,7 @@ export default async function HomePage({
       image: "/images/markets.png",
       href: "/markets",
       scale: 0.84,
+      number: "02",
     },
     {
       title: "أكاديمية التداول",
@@ -43,6 +45,7 @@ export default async function HomePage({
       image: "/images/academy.png",
       href: "/academy",
       scale: 0.88,
+      number: "03",
     },
     {
       title: "ابدأ التداول الآن",
@@ -50,6 +53,7 @@ export default async function HomePage({
       image: "/images/Add%20start%20trading%20button.png",
       href: "/start-trading",
       scale: 0.88,
+      number: "04",
     },
   ];
 
@@ -62,10 +66,7 @@ export default async function HomePage({
 
       <header className="relative z-20 border-b border-[#D7B65F]/20 bg-black/95">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
-          <Link
-            href="/"
-            className="flex shrink-0 items-center gap-2"
-          >
+          <Link href="/" className="flex shrink-0 items-center gap-2">
             <img
               src="/logo-icon.png"
               alt="BorsaView"
@@ -101,21 +102,19 @@ export default async function HomePage({
       {/* HERO SECTION */}
 
       <section
-        className="relative flex min-h-[370px] items-center overflow-hidden border-b border-[#D7B65F]/15 md:min-h-[440px]"
+        className="relative flex min-h-[350px] items-center overflow-hidden border-b border-[#D7B65F]/15 md:min-h-[420px]"
         style={{
-          backgroundImage:
-            "url('/images/Add%20background-main.png')",
+          backgroundImage: "url('/images/Add%20background-main.png')",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
         <div className="absolute inset-0 bg-black/75" />
-
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-[#050505]" />
 
         <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-3 px-6 py-7 md:gap-6 md:py-10 lg:grid-cols-2 lg:gap-12">
 
-          {/* ORIGINAL LOGO - SMALLER DISPLAY */}
+          {/* ORIGINAL LOGO */}
 
           <div className="flex items-center justify-center">
             <img
@@ -127,11 +126,7 @@ export default async function HomePage({
 
           {/* HERO TEXT */}
 
-          <div
-            className={`flex flex-col ${
-              isArabic ? "text-right" : "text-left"
-            }`}
-          >
+          <div className={`flex flex-col ${isArabic ? "text-right" : "text-left"}`}>
             <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-[#D7B65F]">
               FINANCIAL MARKETS · ECONOMY · INSIGHT
             </p>
@@ -163,23 +158,17 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* FOUR MAIN BUTTONS */}
+      {/* LUXURY CARDS SECTION */}
 
-      <section className="mx-auto max-w-6xl px-5 py-12 md:py-16">
+      <section className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
 
-        <div
-          className={`mb-8 ${
-            isArabic ? "text-right" : "text-left"
-          }`}
-        >
+        <div className={`mb-10 ${isArabic ? "text-right" : "text-left"}`}>
           <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-[#D7B65F]">
             EXPLORE BORSA VIEW
           </p>
 
           <h2 className="text-2xl font-bold md:text-3xl">
-            {isArabic
-              ? "اكتشف عالم الأسواق"
-              : "Explore Financial Markets"}
+            {isArabic ? "اكتشف عالم الأسواق" : "Explore Financial Markets"}
           </h2>
 
           <p className="mt-3 text-sm leading-7 text-gray-400">
@@ -189,25 +178,55 @@ export default async function HomePage({
           </p>
         </div>
 
-        {/* UNIFORM BUTTON CONTAINERS */}
+        {/* RESPONSIVE CARD GRID */}
 
-        <div className="mx-auto grid max-w-5xl grid-cols-1 justify-items-center gap-x-8 gap-y-7 sm:grid-cols-2 sm:gap-y-9">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
 
           {sections.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-label={isArabic ? item.title : item.english}
-              className="group flex h-[112px] w-full max-w-[420px] items-center justify-center transition duration-300 hover:-translate-y-1"
+              className="group relative flex min-h-[235px] flex-col overflow-hidden rounded-xl border border-[#D7B65F]/20 bg-gradient-to-b from-[#15130E] to-[#090909] p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#D7B65F]/70 hover:shadow-[0_12px_35px_rgba(215,182,95,0.10)] sm:min-h-[245px] lg:min-h-[255px]"
             >
-              <img
-                src={item.image}
-                alt={isArabic ? item.title : item.english}
-                className="h-full w-full object-contain drop-shadow-[0_8px_15px_rgba(0,0,0,0.5)] transition duration-300 group-hover:drop-shadow-[0_0_15px_rgba(215,182,95,0.25)]"
-                style={{
-                  transform: `scale(${item.scale})`,
-                }}
-              />
+              {/* CARD NUMBER */}
+
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-semibold tracking-[0.2em] text-[#D7B65F]/70">
+                  {item.number}
+                </span>
+
+                <span className="h-px w-10 bg-[#D7B65F]/30 transition-all duration-300 group-hover:w-16 group-hover:bg-[#D7B65F]" />
+              </div>
+
+              {/* ORIGINAL BUTTON IMAGE */}
+
+              <div className="flex flex-1 items-center justify-center py-5">
+                <img
+                  src={item.image}
+                  alt={isArabic ? item.title : item.english}
+                  className="h-[112px] w-full object-contain transition duration-300 group-hover:scale-[1.04] drop-shadow-[0_8px_15px_rgba(0,0,0,0.5)]"
+                  style={{
+                    transform: `scale(${item.scale})`,
+                  }}
+                />
+              </div>
+
+              {/* CARD FOOTER */}
+
+              <div className="flex items-center justify-between border-t border-[#D7B65F]/15 pt-3">
+                <span className="text-[11px] font-medium tracking-wide text-gray-400 transition group-hover:text-[#D7B65F]">
+                  {isArabic ? "استكشف القسم" : "EXPLORE SECTION"}
+                </span>
+
+                <span className="text-lg text-[#D7B65F] transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                  ↗
+                </span>
+              </div>
+
+              {/* SUBTLE GOLD HOVER LIGHT */}
+
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#D7B65F]/0 to-transparent transition duration-300 group-hover:via-[#D7B65F]/80" />
             </Link>
           ))}
 
@@ -217,7 +236,6 @@ export default async function HomePage({
       {/* INVESTMENT JOURNEY */}
 
       <section className="border-y border-[#D7B65F]/15 bg-[#0B0B0B] px-6 py-16 text-center md:py-20">
-
         <p className="mb-4 text-xs tracking-[0.3em] text-[#D7B65F]">
           BORSA VIEW
         </p>
@@ -227,7 +245,6 @@ export default async function HomePage({
             ? "ابدأ رحلة استثمارية"
             : "Begin Your Investment Journey"}
         </h2>
-
       </section>
 
       {/* FOOTER */}
