@@ -1,6 +1,7 @@
 
 import { setRequestLocale } from "next-intl/server";
 import Link from "next/link";
+import EconomicCalendar from "@/components/EconomicCalendar";
 
 export default async function NewsPage({
   params,
@@ -204,6 +205,12 @@ export default async function NewsPage({
               : "The news that matters to traders. Follow events affecting Gold, the US Dollar and major currencies, alongside technical analysis and market forecasts."}
           </p>
 
+        </section>
+
+        {/* LIVE ECONOMIC CALENDAR */}
+
+        <section className="mx-auto max-w-6xl px-6 pb-16">
+          <EconomicCalendar locale={locale} />
         </section>
 
         {/* MARKET SECTIONS */}
