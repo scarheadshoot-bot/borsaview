@@ -62,7 +62,6 @@ export default async function HomePage({
 
       <header className="relative z-20 border-b border-[#D7B65F]/20 bg-black/95">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
-
           <Link
             href="/"
             className="flex shrink-0 items-center gap-2"
@@ -106,7 +105,7 @@ export default async function HomePage({
       {/* HERO SECTION */}
 
       <section
-        className="relative flex min-h-[520px] items-center overflow-hidden border-b border-[#D7B65F]/15"
+        className="relative flex min-h-[440px] items-center overflow-hidden border-b border-[#D7B65F]/15 md:min-h-[480px]"
         style={{
           backgroundImage:
             "url('/images/Add%20background-main.png')",
@@ -118,15 +117,15 @@ export default async function HomePage({
 
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-[#050505]" />
 
-        <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 py-16 lg:grid-cols-2 lg:gap-12">
+        <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-5 px-6 py-10 md:gap-8 md:py-12 lg:grid-cols-2 lg:gap-12">
 
-          {/* LOGO */}
+          {/* LOGO - SAME ORIGINAL IMAGE, SMALLER DISPLAY SIZE */}
 
           <div className="flex items-center justify-center">
             <img
               src="/logo-full.png"
               alt="BorsaView Financial Markets"
-              className="h-auto w-full max-w-[480px] object-contain drop-shadow-[0_0_35px_rgba(215,182,95,0.12)]"
+              className="h-auto w-full max-w-[300px] object-contain drop-shadow-[0_0_35px_rgba(215,182,95,0.12)] md:max-w-[340px]"
             />
           </div>
 
@@ -137,7 +136,7 @@ export default async function HomePage({
               isArabic ? "text-right" : "text-left"
             }`}
           >
-            <p className="mb-5 text-xs font-semibold tracking-[0.25em] text-[#D7B65F]">
+            <p className="mb-4 text-xs font-semibold tracking-[0.25em] text-[#D7B65F]">
               FINANCIAL MARKETS · ECONOMY · INSIGHT
             </p>
 
@@ -159,37 +158,21 @@ export default async function HomePage({
               )}
             </h1>
 
-            <p className="mt-7 max-w-xl text-base leading-8 text-gray-300 md:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-8 text-gray-300 md:text-lg">
               {isArabic
                 ? "من الأسواق العالمية إلى التحولات الاقتصادية، نمنحك مساحة لاكتشاف الصورة الأوسع."
                 : "From global markets to economic transformations, discover a broader perspective."}
             </p>
-
-            <div className="mt-9 flex flex-wrap gap-4">
-              <Link
-                href="/markets"
-                className="border border-[#D7B65F] bg-[#D7B65F] px-7 py-3 text-sm font-semibold text-black transition hover:bg-[#E8CE87]"
-              >
-                {isArabic ? "اكتشف الأسواق" : "Explore Markets"}
-              </Link>
-
-              <Link
-                href="/academy"
-                className="border border-white/30 px-7 py-3 text-sm text-white transition hover:border-[#D7B65F] hover:text-[#D7B65F]"
-              >
-                {isArabic ? "دليلك إلى البورصة" : "Trading Academy"}
-              </Link>
-            </div>
           </div>
         </div>
       </section>
 
       {/* FOUR MAIN BUTTONS */}
 
-      <section className="mx-auto max-w-6xl px-5 py-20">
+      <section className="mx-auto max-w-6xl px-5 py-16 md:py-20">
 
         <div
-          className={`mb-12 ${
+          className={`mb-10 ${
             isArabic ? "text-right" : "text-left"
           }`}
         >
@@ -210,21 +193,21 @@ export default async function HomePage({
           </p>
         </div>
 
-        {/* UNIFIED BUTTON SIZES */}
+        {/* FOUR BUTTONS - SAME DISPLAY AREA */}
 
-        <div className="mx-auto grid max-w-5xl grid-cols-1 justify-items-center gap-x-10 gap-y-12 sm:grid-cols-2 sm:gap-y-14">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 justify-items-center gap-x-10 gap-y-10 sm:grid-cols-2 sm:gap-y-12">
 
           {sections.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-label={isArabic ? item.title : item.english}
-              className="group flex h-[135px] w-full max-w-[420px] items-center justify-center transition duration-300 hover:-translate-y-1"
+              className="group flex aspect-[3.5/1] w-full max-w-[420px] items-center justify-center transition duration-300 hover:-translate-y-1"
             >
               <img
                 src={item.image}
                 alt={isArabic ? item.title : item.english}
-                className="h-[115px] w-full object-fill drop-shadow-[0_8px_15px_rgba(0,0,0,0.5)] transition duration-300 group-hover:drop-shadow-[0_0_15px_rgba(215,182,95,0.25)]"
+                className="h-full w-full object-contain drop-shadow-[0_8px_15px_rgba(0,0,0,0.5)] transition duration-300 group-hover:drop-shadow-[0_0_15px_rgba(215,182,95,0.25)]"
               />
             </Link>
           ))}
