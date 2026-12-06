@@ -26,30 +26,30 @@ export default async function HomePage({
     {
       title: "أخبار",
       english: "News",
-      description: "تحليلات وإحصاءات",
       image: "/images/news.png",
       href: "/news",
+      scale: 0.92,
     },
     {
       title: "السوق الآن",
       english: "Markets Now",
-      description: "الأسعار المباشرة",
       image: "/images/markets.png",
       href: "/markets",
+      scale: 0.84,
     },
     {
       title: "أكاديمية التداول",
       english: "Trading Academy",
-      description: "تعلم وتطور",
       image: "/images/academy.png",
       href: "/academy",
+      scale: 0.88,
     },
     {
       title: "ابدأ التداول الآن",
       english: "Start Trading",
-      description: "سجل وحقق أهدافك",
       image: "/images/Add%20start%20trading%20button.png",
       href: "/start-trading",
+      scale: 0.88,
     },
   ];
 
@@ -77,8 +77,6 @@ export default async function HomePage({
             </span>
           </Link>
 
-          {/* DESKTOP NAVIGATION */}
-
           <nav className="hidden items-center gap-5 lg:flex">
             {navigation.map((item) => (
               <Link
@@ -90,8 +88,6 @@ export default async function HomePage({
               </Link>
             ))}
           </nav>
-
-          {/* LANGUAGE BUTTON */}
 
           <Link
             href={isArabic ? "/en" : "/ar"}
@@ -105,7 +101,7 @@ export default async function HomePage({
       {/* HERO SECTION */}
 
       <section
-        className="relative flex min-h-[440px] items-center overflow-hidden border-b border-[#D7B65F]/15 md:min-h-[480px]"
+        className="relative flex min-h-[370px] items-center overflow-hidden border-b border-[#D7B65F]/15 md:min-h-[440px]"
         style={{
           backgroundImage:
             "url('/images/Add%20background-main.png')",
@@ -117,15 +113,15 @@ export default async function HomePage({
 
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-[#050505]" />
 
-        <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-5 px-6 py-10 md:gap-8 md:py-12 lg:grid-cols-2 lg:gap-12">
+        <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-3 px-6 py-7 md:gap-6 md:py-10 lg:grid-cols-2 lg:gap-12">
 
-          {/* LOGO - SAME ORIGINAL IMAGE, SMALLER DISPLAY SIZE */}
+          {/* ORIGINAL LOGO - SMALLER DISPLAY */}
 
           <div className="flex items-center justify-center">
             <img
               src="/logo-full.png"
               alt="BorsaView Financial Markets"
-              className="h-auto w-full max-w-[300px] object-contain drop-shadow-[0_0_35px_rgba(215,182,95,0.12)] md:max-w-[340px]"
+              className="h-auto w-full max-w-[190px] object-contain drop-shadow-[0_0_25px_rgba(215,182,95,0.12)] md:max-w-[240px]"
             />
           </div>
 
@@ -136,7 +132,7 @@ export default async function HomePage({
               isArabic ? "text-right" : "text-left"
             }`}
           >
-            <p className="mb-4 text-xs font-semibold tracking-[0.25em] text-[#D7B65F]">
+            <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-[#D7B65F]">
               FINANCIAL MARKETS · ECONOMY · INSIGHT
             </p>
 
@@ -158,7 +154,7 @@ export default async function HomePage({
               )}
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-8 text-gray-300 md:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-8 text-gray-300 md:text-lg">
               {isArabic
                 ? "من الأسواق العالمية إلى التحولات الاقتصادية، نمنحك مساحة لاكتشاف الصورة الأوسع."
                 : "From global markets to economic transformations, discover a broader perspective."}
@@ -169,10 +165,10 @@ export default async function HomePage({
 
       {/* FOUR MAIN BUTTONS */}
 
-      <section className="mx-auto max-w-6xl px-5 py-16 md:py-20">
+      <section className="mx-auto max-w-6xl px-5 py-12 md:py-16">
 
         <div
-          className={`mb-10 ${
+          className={`mb-8 ${
             isArabic ? "text-right" : "text-left"
           }`}
         >
@@ -193,21 +189,24 @@ export default async function HomePage({
           </p>
         </div>
 
-        {/* FOUR BUTTONS - SAME DISPLAY AREA */}
+        {/* UNIFORM BUTTON CONTAINERS */}
 
-        <div className="mx-auto grid max-w-5xl grid-cols-1 justify-items-center gap-x-10 gap-y-10 sm:grid-cols-2 sm:gap-y-12">
+        <div className="mx-auto grid max-w-5xl grid-cols-1 justify-items-center gap-x-8 gap-y-7 sm:grid-cols-2 sm:gap-y-9">
 
           {sections.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               aria-label={isArabic ? item.title : item.english}
-              className="group flex aspect-[3.5/1] w-full max-w-[420px] items-center justify-center transition duration-300 hover:-translate-y-1"
+              className="group flex h-[112px] w-full max-w-[420px] items-center justify-center transition duration-300 hover:-translate-y-1"
             >
               <img
                 src={item.image}
                 alt={isArabic ? item.title : item.english}
                 className="h-full w-full object-contain drop-shadow-[0_8px_15px_rgba(0,0,0,0.5)] transition duration-300 group-hover:drop-shadow-[0_0_15px_rgba(215,182,95,0.25)]"
+                style={{
+                  transform: `scale(${item.scale})`,
+                }}
               />
             </Link>
           ))}
@@ -217,7 +216,7 @@ export default async function HomePage({
 
       {/* INVESTMENT JOURNEY */}
 
-      <section className="border-y border-[#D7B65F]/15 bg-[#0B0B0B] px-6 py-20 text-center">
+      <section className="border-y border-[#D7B65F]/15 bg-[#0B0B0B] px-6 py-16 text-center md:py-20">
 
         <p className="mb-4 text-xs tracking-[0.3em] text-[#D7B65F]">
           BORSA VIEW
