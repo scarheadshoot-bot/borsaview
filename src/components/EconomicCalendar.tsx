@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 type EconomicEvent = {
   id?: string | number;
@@ -26,178 +26,235 @@ type Props = {
   locale: string;
 };
 
-function getEventInfo(title: string, isArabic: boolean) {
+type EventInfo = {
+  title: string;
+  description: string;
+  impact: string;
+};
+
+function toMilliseconds(value: number): number {
+  return value < 1000000000000 ? value * 1000 : value;
+}
+
+function getEventInfo(
+  title: string,
+  isArabic: boolean
+): EventInfo {
   const value = title.toLowerCase();
 
-  if (value.includes("consumer price") || value.includes("cpi")) {
+  if (
+    value.includes("consumer price") ||
+    value.includes("cpi") ||
+    value.includes("inflation")
+  ) {
     return {
-      title: isArabic ? "مؤشر أسعار المستهلكين" : "Consumer Price Index",
+      title: isArabic ? "مؤشر التضخم" : "Inflation Indicator",
       description: isArabic
-        ? "يقيس تغير أسعار السلع والخدمات التي يشتريها الناس. نستخدمه لمعرفة ما إذا كانت تكاليف المعيشة ترتفع أم تنخفض."
-        : "Measures changes in the prices of goods and services people buy. It helps track inflation.",
+        ? "يقيس هذا الخبر مدى ارتفاع أسعار السلع والخدمات. عندما ترتفع الأسعار باستمرار، فهذا يعني أن التضخم يزداد."
+        : "This report measures how quickly prices of goods and services are rising.",
       impact: isArabic
-        ? "إذا كان التضخم أعلى من المتوقع، فقد ترتفع توقعات الفائدة، مما قد يدعم الدولار ويضغط على الذهب. وإذا كان أقل، فقد يحدث العكس."
-        : "Higher-than-expected inflation may increase interest-rate expectations, potentially supporting the Dollar and weighing on Gold. Lower inflation may have the opposite effect.",
+        ? "إذا جاءت قراءة التضخم أعلى من المتوقع، فقد تزداد توقعات رفع الفائدة أو إبقائها مرتفعة، مما قد يدعم الدولار ويضغط على الذهب. أما القراءة الأقل فقد تؤدي إلى العكس. لكن رد فعل الأسواق ليس مضموناً."
+        : "A higher-than-expected reading may increase expectations of higher interest rates, potentially supporting the dollar and pressuring gold. A lower reading may have the opposite effect. Market reactions are not guaranteed.",
     };
   }
 
   if (
     value.includes("nonfarm") ||
-    value.includes("non-farm") ||
-    value.includes("payroll")
+    value.includes("payroll") ||
+    value.includes("employment change") ||
+    value.includes("jobs")
   ) {
     return {
-      title: isArabic ? "بيانات الوظائف الأمريكية" : "US Employment Data",
+      title: isArabic ? "تقرير الوظائف الأمريكية" : "US Jobs Report",
       description: isArabic
-        ? "توضح عدد الوظائف الجديدة التي أضافها الاقتصاد الأمريكي خارج القطاع الزراعي."
-        : "Shows how many new jobs were added to the US economy outside agriculture.",
+        ? "يوضح هذا التقرير عدد الوظائف الجديدة التي أُضيفت إلى الاقتصاد الأمريكي، ويعطي فكرة عن قوة سوق العمل."
+        : "This report shows how many jobs were added to the US economy and helps measure the strength of the labor market.",
       impact: isArabic
-        ? "زيادة الوظائف بشكل أكبر من المتوقع قد تدعم الدولار إذا عززت توقعات الفائدة. أما ضعف التوظيف فقد يضغط عليه. وقد ينعكس ذلك على الذهب."
-        : "Stronger-than-expected job growth may support the Dollar if it raises rate expectations. Weaker data may pressure it, with possible effects on Gold.",
+        ? "الوظائف الأقوى من المتوقع قد تدعم الدولار إذا عززت توقعات بقاء الفائدة مرتفعة، وقد تضغط على الذهب. أما ضعف الوظائف فقد يضعف الدولار أحياناً ويدعم الذهب. توجد عوامل أخرى تؤثر في النتيجة."
+        : "Stronger job growth may support the dollar if it increases expectations of higher interest rates, while weaker growth may sometimes weaken the dollar and support gold. Other factors also matter.",
     };
   }
 
-  if (value.includes("unemployment")) {
+  if (
+    value.includes("unemployment") ||
+    value.includes("jobless")
+  ) {
     return {
       title: isArabic ? "معدل البطالة" : "Unemployment Rate",
       description: isArabic
         ? "يوضح نسبة الأشخاص القادرين على العمل والباحثين عنه دون أن يجدوا وظيفة."
-        : "Shows the share of the workforce looking for work but unable to find a job.",
+        : "This indicator shows the percentage of people who are looking for work but do not have a job.",
       impact: isArabic
-        ? "ارتفاع البطالة قد يشير إلى ضعف سوق العمل ويضغط على الدولار أحياناً. انخفاضها قد يشير إلى قوة سوق العمل. لكن التأثير يعتمد على بقية البيانات."
-        : "Rising unemployment can signal a weaker labor market and sometimes weigh on the Dollar. Falling unemployment may signal strength. Other data also matters.",
+        ? "ارتفاع البطالة قد يشير إلى ضعف سوق العمل ويؤثر في توقعات الفائدة والدولار. انخفاضها قد يشير إلى قوة سوق العمل. تأثير الخبر يعتمد على توقعات الأسواق وبقية البيانات."
+        : "Higher unemployment may indicate a weaker labor market and influence interest-rate expectations and the dollar. Lower unemployment may indicate a stronger labor market. The impact depends on expectations and other data.",
     };
   }
 
   if (
     value.includes("federal funds") ||
-    value.includes("fed interest") ||
+    value.includes("interest rate decision") ||
+    value.includes("fed interest rate") ||
     value.includes("fed rate")
   ) {
     return {
       title: isArabic ? "قرار الفائدة الأمريكية" : "US Interest Rate Decision",
       description: isArabic
-        ? "يعلن الاحتياطي الفيدرالي مستوى الفائدة في الولايات المتحدة، وهي تكلفة الاقتراض الأساسية التي تؤثر في الاقتصاد."
-        : "The Federal Reserve announces the US interest rate, which influences borrowing costs across the economy.",
+        ? "يعلن الاحتياطي الفيدرالي الأمريكي قرار الفائدة. وتؤثر الفائدة في تكلفة الاقتراض والإنفاق والاستثمار."
+        : "The US Federal Reserve announces its interest-rate decision, which affects borrowing costs, spending and investment.",
       impact: isArabic
-        ? "رفع الفائدة أو الإشارة إلى بقائها مرتفعة قد يدعم الدولار ويضغط على الذهب أحياناً. خفضها أو توقع خفضها قد يؤدي إلى تأثير معاكس."
-        : "Higher rates or signals that rates will stay high may support the Dollar and sometimes weigh on Gold. Rate cuts may have the opposite effect.",
+        ? "رفع الفائدة أو الإشارة إلى استمرارها مرتفعة قد يدعم الدولار ويضغط أحياناً على الذهب. خفض الفائدة قد يضعف الدولار ويدعم الذهب أحياناً. المهم أيضاً هو مقارنة القرار بتوقعات الأسواق."
+        : "Higher rates or signals that rates will remain high may support the dollar and sometimes pressure gold. Rate cuts may sometimes weaken the dollar and support gold. The difference between the decision and market expectations also matters.",
     };
   }
 
-  if (value.includes("fomc")) {
+  if (
+    value.includes("fomc") ||
+    value.includes("federal reserve")
+  ) {
     return {
       title: isArabic ? "اجتماع الاحتياطي الفيدرالي" : "Federal Reserve Meeting",
       description: isArabic
-        ? "اجتماع يناقش فيه المسؤولون الأمريكيون الاقتصاد والتضخم وأسعار الفائدة."
-        : "A meeting where US policymakers discuss the economy, inflation and interest rates.",
+        ? "اجتماع يناقش فيه مسؤولو البنك المركزي الأمريكي حالة الاقتصاد والتضخم ومستقبل السياسة النقدية."
+        : "A meeting where US central bank officials discuss the economy, inflation and future monetary policy.",
       impact: isArabic
-        ? "إذا أشار البيان إلى تشدد السياسة النقدية، فقد يستفيد الدولار ويتعرض الذهب للضغط. أما الإشارات الأكثر مرونة فقد تؤثر بالعكس."
-        : "A more restrictive policy tone may support the Dollar and weigh on Gold. A more accommodative tone may have the opposite effect.",
+        ? "قد تؤثر تصريحات المسؤولين في توقعات الفائدة وقوة الدولار، وبالتالي في حركة الذهب. أحياناً تكون نبرة التصريحات أهم من القرار نفسه."
+        : "Statements may change expectations for interest rates and influence the dollar and gold. Sometimes the tone of the statements matters more than the decision itself.",
     };
   }
 
-  if (value.includes("gross domestic product") || value.includes("gdp")) {
+  if (
+    value.includes("gdp") ||
+    value.includes("gross domestic")
+  ) {
     return {
       title: isArabic ? "الناتج المحلي الإجمالي" : "Gross Domestic Product",
       description: isArabic
-        ? "يقيس قيمة السلع والخدمات التي ينتجها الاقتصاد، ويساعدنا على فهم ما إذا كان الاقتصاد ينمو أم يتباطأ."
-        : "Measures the value of goods and services produced by an economy and helps show whether it is growing or slowing.",
+        ? "يقيس القيمة الإجمالية للسلع والخدمات التي ينتجها الاقتصاد خلال فترة زمنية معينة، ويعطي فكرة عن نمو الاقتصاد."
+        : "GDP measures the total value of goods and services produced by an economy over a period of time.",
       impact: isArabic
-        ? "نمو أقوى من المتوقع قد يدعم عملة الدولة إذا عزز الثقة بالاقتصاد. أما النمو الضعيف فقد يضغط عليها. التأثير ليس مضموناً."
-        : "Stronger-than-expected growth may support a country's currency. Weaker growth may weigh on it. The reaction is not guaranteed.",
+        ? "النمو الأقوى من المتوقع قد يدعم العملة إذا زاد الثقة بالاقتصاد، بينما النمو الضعيف قد يضغط عليها. تأثيره في الذهب يعتمد على ما يعنيه ذلك بالنسبة للفائدة والدولار."
+        : "Stronger-than-expected growth may support a currency, while weaker growth may pressure it. The effect on gold depends partly on interest-rate and dollar expectations.",
     };
   }
 
-  if (value.includes("producer price") || value.includes("ppi")) {
+  if (
+    value.includes("ppi") ||
+    value.includes("producer price")
+  ) {
     return {
       title: isArabic ? "مؤشر أسعار المنتجين" : "Producer Price Index",
       description: isArabic
-        ? "يتابع تغير الأسعار التي يحصل عليها المنتجون، وقد يعطي مؤشراً مبكراً عن ضغوط التضخم."
-        : "Tracks price changes received by producers and can provide clues about inflation pressures.",
+        ? "يقيس التغير في الأسعار التي يحصل عليها المنتجون مقابل السلع والخدمات التي يقدمونها، وقد يعطي مؤشراً مبكراً عن التضخم."
+        : "This indicator measures price changes received by producers and can provide clues about future inflation.",
       impact: isArabic
-        ? "ارتفاع الأسعار أكثر من المتوقع قد يزيد مخاوف التضخم ويدعم توقعات الفائدة، مما قد يدعم الدولار ويضغط على الذهب."
-        : "Higher-than-expected producer prices may increase inflation concerns and rate expectations, potentially supporting the Dollar and weighing on Gold.",
+        ? "ارتفاع المؤشر قد يزيد المخاوف من التضخم ويؤثر في توقعات الفائدة والدولار والذهب. أما انخفاضه فقد يخفف هذه المخاوف."
+        : "A higher reading may increase inflation concerns and affect interest-rate expectations, the dollar and gold. A lower reading may ease those concerns.",
     };
   }
 
-  if (value.includes("ecb")) {
+  if (
+    value.includes("ecb") ||
+    value.includes("european central bank")
+  ) {
     return {
       title: isArabic ? "قرار البنك المركزي الأوروبي" : "European Central Bank Decision",
       description: isArabic
-        ? "يعلن البنك المركزي الأوروبي قراراته بشأن الفائدة والسياسة النقدية في منطقة اليورو."
-        : "The European Central Bank announces its interest-rate and monetary-policy decisions.",
+        ? "يعلن البنك المركزي الأوروبي قراره بشأن الفائدة والسياسة النقدية في منطقة اليورو."
+        : "The European Central Bank announces its interest-rate and monetary-policy decisions for the euro area.",
       impact: isArabic
-        ? "رفع الفائدة أو التوجه نحو سياسة أكثر تشدداً قد يدعم اليورو. أما خفض الفائدة أو التوجه الأكثر مرونة فقد يضغط عليه مقابل الدولار."
-        : "Higher rates or a more restrictive stance may support the Euro. Rate cuts or a more accommodative stance may weigh on it against the Dollar.",
+        ? "قد يؤثر القرار في قوة اليورو مقابل الدولار، وبالتالي في حركة زوج اليورو والدولار. وتهم الأسواق أيضاً تصريحات البنك عن مستقبل الفائدة."
+        : "The decision may affect the euro against the dollar and therefore the EUR/USD pair. Markets also pay attention to guidance about future rates.",
     };
   }
 
-  if (value.includes("boe") || value.includes("bank of england")) {
+  if (
+    value.includes("boe") ||
+    value.includes("bank of england")
+  ) {
     return {
       title: isArabic ? "قرار بنك إنجلترا" : "Bank of England Decision",
       description: isArabic
-        ? "يعلن البنك المركزي البريطاني قرارات الفائدة والسياسة النقدية في المملكة المتحدة."
-        : "The Bank of England announces interest-rate and monetary-policy decisions in the UK.",
+        ? "يعلن بنك إنجلترا قراره بشأن أسعار الفائدة والسياسة النقدية في المملكة المتحدة."
+        : "The Bank of England announces its interest-rate and monetary-policy decision for the UK.",
       impact: isArabic
-        ? "التوجه نحو فائدة أعلى قد يدعم الجنيه الإسترليني، بينما خفض الفائدة قد يضغط عليه مقابل الدولار. وتبقى النتيجة مرتبطة بتوقعات السوق."
-        : "Expectations of higher rates may support Sterling, while rate cuts may weigh on it against the Dollar. Market expectations also matter.",
+        ? "قد يؤثر القرار في قيمة الجنيه الإسترليني مقابل العملات الأخرى، وخصوصاً زوج الجنيه مقابل الدولار."
+        : "The decision may affect the pound against other currencies, especially GBP/USD.",
     };
   }
 
   return {
-    title,
+    title: title,
     description: isArabic
-      ? "هذا بيان اقتصادي مجدول يصدر في موعد محدد، ويقدم معلومات عن حالة الاقتصاد."
-      : "This is a scheduled economic release providing information about the state of the economy.",
+      ? "هذا خبر اقتصادي مجدول تتابعه الأسواق لأنه قد يقدم معلومات جديدة عن حالة الاقتصاد أو السياسة النقدية."
+      : "This scheduled economic release may provide new information about the economy or monetary policy.",
     impact: isArabic
-      ? "قد يؤثر هذا الخبر في العملة المرتبطة به والأسواق الأخرى. لا يمكن تحديد اتجاه التأثير دون معرفة تفاصيل البيانات ومقارنتها بتوقعات السوق."
-      : "This release may affect its related currency and other markets. Its direction cannot be determined without reviewing the figures and market expectations.",
+      ? "يعتمد تأثير هذا الخبر على نتيجته مقارنة بتوقعات الأسواق، وعلى الظروف الاقتصادية وقت صدوره. لا يمكن تحديد اتجاه السوق من اسم الخبر وحده."
+      : "Its impact depends on the result compared with market expectations and the economic conditions at the time. The market direction cannot be determined from the event name alone.",
   };
 }
 
-function formatCountdown(milliseconds: number) {
-  const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
+function formatCountdown(milliseconds: number, isArabic: boolean) {
+  if (milliseconds <= 0) {
+    return isArabic ? "حان موعد الإصدار" : "Release time reached";
+  }
 
+  const totalSeconds = Math.floor(milliseconds / 1000);
   const days = Math.floor(totalSeconds / 86400);
   const hours = Math.floor((totalSeconds % 86400) / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
 
-  const pad = (number: number) => String(number).padStart(2, "0");
+  const values = [
+    { value: days, ar: "يوم", en: "D" },
+    { value: hours, ar: "ساعة", en: "H" },
+    { value: minutes, ar: "دقيقة", en: "M" },
+    { value: seconds, ar: "ثانية", en: "S" },
+  ];
 
-  if (days > 0) {
-    return `${days}d ${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-  }
-
-  return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+  return values
+    .map((item) =>
+      isArabic
+        ? `${item.value} ${item.ar}`
+        : `${item.value}${item.en}`
+    )
+    .join(" : ");
 }
 
 function formatEventDate(timestamp: number, locale: string) {
-  return new Date(timestamp * 1000).toLocaleString(
+  return new Intl.DateTimeFormat(
     locale === "ar" ? "ar" : "en-GB",
     {
       dateStyle: "medium",
       timeStyle: "short",
     }
-  );
+  ).format(new Date(toMilliseconds(timestamp)));
+}
+
+function getImpactLabel(impact: string, isArabic: boolean) {
+  const value = impact.toLowerCase();
+
+  if (value.includes("high")) {
+    return isArabic ? "أهمية مرتفعة" : "High impact";
+  }
+
+  if (value.includes("medium")) {
+    return isArabic ? "أهمية متوسطة" : "Medium impact";
+  }
+
+  return isArabic ? "أهمية منخفضة" : "Low impact";
 }
 
 export default function EconomicCalendar({ locale }: Props) {
-  const [events, setEvents] = useState<EconomicEvent[]>([]);
-  const [clockNow, setClockNow] = useState(0);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  const clockRef = useRef({
-    serverMs: 0,
-    performanceMs: 0,
-  });
-
   const isArabic = locale === "ar";
 
+  const [events, setEvents] = useState<EconomicEvent[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [now, setNow] = useState(Date.now());
+  const [serverOffset, setServerOffset] = useState(0);
+
   useEffect(() => {
-    let cancelled = false;
+    let mounted = true;
 
     async function loadCalendar() {
       try {
@@ -209,31 +266,33 @@ export default function EconomicCalendar({ locale }: Props) {
           throw new Error("Calendar request failed");
         }
 
-        const data = (await response.json()) as CalendarResponse;
+        const data: CalendarResponse = await response.json();
 
-        if (
-          !Array.isArray(data.events) ||
-          !Number(data.server_time)
-        ) {
-          throw new Error("Invalid calendar response");
+        if (!mounted) return;
+
+        if (typeof data.server_time === "number") {
+          const serverTime = toMilliseconds(data.server_time);
+          setServerOffset(serverTime - Date.now());
         }
 
-        if (cancelled) return;
+        setEvents(
+          Array.isArray(data.events)
+            ? data.events.filter(
+                (event) =>
+                  event &&
+                  typeof event.ts === "number" &&
+                  typeof event.title === "string"
+              )
+            : []
+        );
 
-        const serverMs = Number(data.server_time) * 1000;
-
-        clockRef.current = {
-          serverMs,
-          performanceMs: performance.now(),
-        };
-
-        setClockNow(serverMs);
-        setEvents(data.events);
         setError(false);
-        setLoading(false);
       } catch {
-        if (!cancelled) {
+        if (mounted) {
           setError(true);
+        }
+      } finally {
+        if (mounted) {
           setLoading(false);
         }
       }
@@ -241,286 +300,207 @@ export default function EconomicCalendar({ locale }: Props) {
 
     loadCalendar();
 
-    const refreshTimer = window.setInterval(
+    const refreshInterval = window.setInterval(
       loadCalendar,
       15 * 60 * 1000
     );
 
-    const countdownTimer = window.setInterval(() => {
-      const clock = clockRef.current;
-
-      if (!clock.serverMs) return;
-
-      setClockNow(
-        clock.serverMs +
-          (performance.now() - clock.performanceMs)
-      );
-    }, 1000);
-
     return () => {
-      cancelled = true;
-      window.clearInterval(refreshTimer);
-      window.clearInterval(countdownTimer);
+      mounted = false;
+      window.clearInterval(refreshInterval);
     };
   }, []);
 
-  const visibleEvents = events
-    .filter((event) => event.ts * 1000 >= clockNow - 2 * 60 * 60 * 1000)
-    .sort((a, b) => a.ts - b.ts)
-    .slice(0, 12);
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setNow(Date.now());
+    }, 1000);
 
-  const labels = {
-    heading: isArabic ? "مواعيد الأخبار الاقتصادية" : "Economic Calendar",
-    subtitle: isArabic
-      ? "تابع أهم البيانات الاقتصادية وافهم معناها وتأثيرها المحتمل"
-      : "Follow important economic releases, their meaning and possible effects",
-    loading: isArabic ? "جاري تحميل المواعيد..." : "Loading events...",
-    error: isArabic
-      ? "تعذر تحميل التقويم حالياً. حاول لاحقاً."
-      : "Unable to load the calendar. Try again later.",
-    empty: isArabic
-      ? "لا توجد أحداث متاحة حالياً."
-      : "No events are currently available.",
-    high: isArabic ? "تأثير مرتفع" : "High impact",
-    medium: isArabic ? "تأثير متوسط" : "Medium impact",
-    countdown: isArabic ? "الوقت المتبقي" : "Time remaining",
-    released: isArabic ? "موعد الإصدار" : "Release time",
-    waiting: isArabic ? "صدر موعد الخبر — بانتظار النتيجة" : "Release time passed — awaiting result",
-    actual: isArabic ? "النتيجة الفعلية" : "Actual result",
-    forecast: isArabic ? "المتوقع" : "Forecast",
-    previous: isArabic ? "السابق" : "Previous",
-    timeNote: isArabic
-      ? "المواعيد حسب التوقيت المحلي لجهازك."
-      : "Times follow your device's local timezone.",
-    attribution: isArabic
-      ? "مصدر التقويم: ShowMyTrades"
-      : "Calendar source: ShowMyTrades",
-    tentative: isArabic ? "موعد مبدئي" : "Tentative time",
-    moved: isArabic ? "تم تعديل الموعد" : "Schedule changed",
-    explanation: isArabic ? "ما معنى هذا الخبر؟" : "What does this event mean?",
-    impact: isArabic ? "ما تأثيره المحتمل؟" : "What could its impact be?",
-    disclaimer: isArabic
-      ? "هذه سيناريوهات تعليمية محتملة وليست توقعات مؤكدة أو توصيات تداول."
-      : "These are educational possibilities, not certain forecasts or trading recommendations.",
-  };
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const currentTime = now + serverOffset;
+
+  const visibleEvents = events
+    .filter((event) => {
+      const eventTime = toMilliseconds(event.ts);
+      return eventTime >= currentTime - 2 * 60 * 60 * 1000;
+    })
+    .sort((a, b) => a.ts - b.ts);
 
   return (
     <section
       dir={isArabic ? "rtl" : "ltr"}
-      className="rounded-2xl border border-[#D7B65F]/30 bg-[#090909] p-5 md:p-8"
+      className="w-full space-y-8 text-white"
     >
-      <div className="mb-7 flex flex-col gap-3 border-b border-white/10 pb-5 md:flex-row md:items-end md:justify-between">
-        <div>
-          <p className="mb-2 text-xs font-semibold tracking-[0.2em] text-[#D7B65F]">
-            BORSAVIEW / ECONOMIC EVENTS
-          </p>
+      <div className="border-b border-[#b8954b]/40 pb-5">
+        <p className="mb-2 text-sm font-medium tracking-widest text-[#c5a45e]">
+          {isArabic ? "متابعة الأسواق" : "MARKET WATCH"}
+        </p>
 
-          <h2 className="text-2xl font-bold text-white md:text-3xl">
-            {labels.heading}
-          </h2>
+        <h2 className="text-2xl font-bold text-[#e2c47e] md:text-3xl">
+          {isArabic ? "التقويم الاقتصادي" : "Economic Calendar"}
+        </h2>
 
-          <p className="mt-2 text-sm leading-7 text-gray-400">
-            {labels.subtitle}
-          </p>
-        </div>
-
-        <div className="rounded-lg border border-[#D7B65F]/30 px-4 py-2 text-xs text-[#D7B65F]">
-          USD / EUR / GBP
-        </div>
+        <p className="mt-3 max-w-3xl text-sm leading-8 text-gray-400">
+          {isArabic
+            ? "تابع مواعيد أهم البيانات الاقتصادية، وتعرّف على معناها وتأثيرها المحتمل في الأسواق بطريقة مبسطة."
+            : "Follow important economic releases and understand their meaning and possible market impact in simple language."}
+        </p>
       </div>
 
       {loading && (
-        <div className="py-12 text-center text-sm text-gray-400">
-          {labels.loading}
+        <div className="rounded-xl border border-[#b8954b]/20 bg-[#111713] p-6 text-center text-gray-300">
+          {isArabic ? "جارٍ تحميل الأحداث الاقتصادية..." : "Loading economic events..."}
         </div>
       )}
 
-      {!loading && error && (
-        <div className="rounded-xl border border-red-900/50 bg-red-950/20 p-5 text-center text-sm text-red-300">
-          {labels.error}
+      {error && (
+        <div className="rounded-xl border border-red-900/50 bg-[#171111] p-5 text-sm leading-7 text-gray-300">
+          {isArabic
+            ? "تعذر تحميل التقويم الاقتصادي حالياً. يرجى المحاولة لاحقاً."
+            : "The economic calendar could not be loaded. Please try again later."}
         </div>
       )}
 
       {!loading && !error && visibleEvents.length === 0 && (
-        <div className="py-12 text-center text-sm text-gray-400">
-          {labels.empty}
+        <div className="rounded-xl border border-[#b8954b]/20 bg-[#111713] p-6 text-center text-gray-300">
+          {isArabic
+            ? "لا توجد أحداث اقتصادية قادمة ضمن البيانات المتاحة حالياً."
+            : "There are no upcoming economic events in the available data."}
         </div>
       )}
 
-      {!loading && !error && visibleEvents.length > 0 && (
-        <div className="space-y-5">
-          {visibleEvents.map((event, index) => {
-            const eventTime = event.ts * 1000;
-            const isReleased = eventTime <= clockNow;
-            const info = getEventInfo(event.title, isArabic);
-            const isHigh = event.impact.toLowerCase() === "high";
+      <div className="space-y-6">
+        {visibleEvents.map((event, index) => {
+          const eventTime = toMilliseconds(event.ts);
+          const remaining = eventTime - currentTime;
+          const info = getEventInfo(event.title, isArabic);
 
-            const hasActual =
-              event.actual !== null &&
-              event.actual !== undefined &&
-              String(event.actual).trim() !== "";
+          const isPast = remaining <= 0;
+          const eventKey = event.id ?? `${event.ts}-${event.title}-${index}`;
 
-            const isTentative =
-              event.status?.toLowerCase() === "tentative";
+          return (
+            <article
+              key={eventKey}
+              className="overflow-hidden rounded-2xl border border-[#b8954b]/30 bg-[#0d1510] shadow-lg shadow-black/20"
+            >
+              <div className="space-y-5 p-5 md:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-md border border-[#b8954b]/40 bg-[#b8954b]/10 px-3 py-1 text-sm font-bold text-[#e2c47e]">
+                      {event.currency}
+                    </span>
 
-            const hasMoved = Boolean(event.moved_from);
-
-            return (
-              <article
-                key={event.id ?? `${event.ts}-${index}`}
-                className="overflow-hidden rounded-xl border border-[#D7B65F]/20 bg-[#111111] transition hover:border-[#D7B65F]/50"
-              >
-                <div className="p-4 md:p-5">
-                  <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-                    <div className="min-w-0 flex-1">
-                      <div className="mb-3 flex flex-wrap items-center gap-2">
-                        <span className="rounded-md border border-[#D7B65F]/30 bg-[#D7B65F]/10 px-3 py-1 text-xs font-bold text-[#D7B65F]">
-                          {event.currency}
-                        </span>
-
-                        <span
-                          className={`rounded-md px-3 py-1 text-xs ${
-                            isHigh
-                              ? "border border-red-900/60 bg-red-950/30 text-red-300"
-                              : "border border-yellow-900/60 bg-yellow-950/20 text-yellow-200"
-                          }`}
-                        >
-                          {isHigh ? labels.high : labels.medium}
-                        </span>
-
-                        {isTentative && (
-                          <span className="text-xs text-gray-400">
-                            {labels.tentative}
-                          </span>
-                        )}
-
-                        {hasMoved && (
-                          <span className="text-xs text-orange-300">
-                            {labels.moved}
-                          </span>
-                        )}
-                      </div>
-
-                      <h3 className="text-lg font-bold leading-8 text-[#D7B65F]">
-                        {info.title}
-                      </h3>
-
-                      <p className="mt-2 text-xs text-gray-500">
-                        {labels.released}: {formatEventDate(event.ts, locale)}
-                      </p>
-                    </div>
-
-                    <div className="min-w-full rounded-lg border border-[#D7B65F]/20 bg-black/50 p-4 text-center lg:min-w-[230px]">
-                      {!isReleased ? (
-                        <>
-                          <p className="mb-2 text-xs text-gray-400">
-                            {labels.countdown}
-                          </p>
-
-                          <p
-                            dir="ltr"
-                            className="font-mono text-2xl font-bold tabular-nums tracking-wider text-[#D7B65F]"
-                          >
-                            {formatCountdown(eventTime - clockNow)}
-                          </p>
-                        </>
-                      ) : hasActual ? (
-                        <>
-                          <p className="mb-2 text-xs text-gray-400">
-                            {labels.actual}
-                          </p>
-
-                          <p
-                            dir="ltr"
-                            className="text-2xl font-bold tabular-nums text-[#D7B65F]"
-                          >
-                            {event.actual}
-                          </p>
-                        </>
-                      ) : (
-                        <p className="text-sm leading-7 text-gray-300">
-                          {labels.waiting}
-                        </p>
-                      )}
-                    </div>
+                    <span className="rounded-md bg-white/5 px-3 py-1 text-xs text-gray-300">
+                      {getImpactLabel(event.impact, isArabic)}
+                    </span>
                   </div>
 
-                  <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div className="rounded-lg border border-white/5 bg-white/[0.03] p-3">
-                      <p className="mb-2 text-xs text-gray-500">
-                        {labels.forecast}
-                      </p>
-                      <p className="text-sm font-semibold text-gray-200">
-                        {event.forecast || "—"}
-                      </p>
-                    </div>
+                  <span className="text-xs text-gray-400">
+                    {formatEventDate(event.ts, locale)}
+                  </span>
+                </div>
 
-                    <div className="rounded-lg border border-white/5 bg-white/[0.03] p-3">
-                      <p className="mb-2 text-xs text-gray-500">
-                        {labels.previous}
-                      </p>
-                      <p className="text-sm font-semibold text-gray-200">
-                        {event.previous || "—"}
-                      </p>
-                    </div>
+                <div>
+                  <h3 className="text-xl font-bold leading-relaxed text-white">
+                    {event.title}
+                  </h3>
+
+                  <p className="mt-2 text-sm leading-7 text-gray-400">
+                    {info.title}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[#b8954b]/20 bg-black/30 p-4">
+                  <p className="mb-2 text-xs font-semibold text-[#c5a45e]">
+                    {isArabic ? "العد التنازلي للإصدار" : "TIME UNTIL RELEASE"}
+                  </p>
+
+                  <p
+                    className={`text-lg font-bold tabular-nums ${
+                      isPast ? "text-gray-300" : "text-[#e2c47e]"
+                    }`}
+                  >
+                    {formatCountdown(remaining, isArabic)}
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <div className="rounded-lg bg-white/[0.04] p-3">
+                    <p className="text-xs text-gray-500">
+                      {isArabic ? "المتوقع" : "Forecast"}
+                    </p>
+                    <p className="mt-2 font-semibold text-gray-200">
+                      {event.forecast || "—"}
+                    </p>
+                  </div>
+
+                  <div className="rounded-lg bg-white/[0.04] p-3">
+                    <p className="text-xs text-gray-500">
+                      {isArabic ? "السابق" : "Previous"}
+                    </p>
+                    <p className="mt-2 font-semibold text-gray-200">
+                      {event.previous || "—"}
+                    </p>
+                  </div>
+
+                  <div className="rounded-lg bg-white/[0.04] p-3">
+                    <p className="text-xs text-gray-500">
+                      {isArabic ? "النتيجة الفعلية" : "Actual"}
+                    </p>
+                    <p className="mt-2 font-semibold text-[#e2c47e]">
+                      {event.actual || "—"}
+                    </p>
                   </div>
                 </div>
 
-                {/* SIMPLE EXPLANATION */}
-
-                <div className="border-t border-white/10 bg-[#15130E] p-4 md:p-5">
-                  <div className="mb-4 flex items-center gap-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#D7B65F]/40 text-xs font-bold text-[#D7B65F]">
-                      ?
-                    </span>
-
-                    <h4 className="font-bold text-white">
-                      {labels.explanation}
+                <div className="space-y-4 border-t border-white/10 pt-5">
+                  <div>
+                    <h4 className="mb-2 font-bold text-[#e2c47e]">
+                      {isArabic ? "ما معنى هذا الخبر؟" : "What does this event mean?"}
                     </h4>
+
+                    <p className="text-sm leading-8 text-gray-300">
+                      {info.description}
+                    </p>
                   </div>
 
-                  <p className="text-sm leading-8 text-gray-300">
-                    {info.description}
-                  </p>
-
-                  <div className="mt-5 border-t border-[#D7B65F]/15 pt-4">
-                    <div className="mb-3 flex items-center gap-2">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#D7B65F]/40 text-xs text-[#D7B65F]">
-                        ↗
-                      </span>
-
-                      <h4 className="font-bold text-[#D7B65F]">
-                        {labels.impact}
-                      </h4>
-                    </div>
+                  <div className="rounded-xl border border-[#b8954b]/25 bg-[#b8954b]/[0.07] p-4">
+                    <h4 className="mb-2 font-bold text-[#e2c47e]">
+                      {isArabic ? "ما تأثيره المحتمل في الأسواق؟" : "What could its market impact be?"}
+                    </h4>
 
                     <p className="text-sm leading-8 text-gray-300">
                       {info.impact}
                     </p>
                   </div>
-
-                  <p className="mt-4 text-[11px] leading-6 text-gray-500">
-                    {labels.disclaimer}
-                  </p>
                 </div>
-              </article>
-            );
-          })}
-        </div>
-      )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
 
-      <div className="mt-6 flex flex-col gap-2 border-t border-white/10 pt-4 text-xs text-gray-500 md:flex-row md:items-center md:justify-between">
-        <p>{labels.timeNote}</p>
+      <div className="rounded-xl border border-white/10 bg-[#111713] p-4">
+        <p className="text-xs leading-7 text-gray-400">
+          {isArabic
+            ? "ملاحظة تعليمية: التأثيرات المذكورة احتمالات عامة وليست نتائج مؤكدة. قد تتفاعل الأسواق بشكل مختلف بحسب توقعات المستثمرين والبيانات الأخرى والظروف الاقتصادية. العد التنازلي يعرض موعد الخبر فقط، وليس إشارة لاتخاذ قرار تداول."
+            : "Educational note: These are general possibilities, not guaranteed outcomes. Markets may react differently depending on expectations, other data and economic conditions. The countdown only shows the event time; it is not a trading signal."}
+        </p>
+      </div>
 
+      <p className="text-center text-xs text-gray-500">
+        {isArabic ? "مصدر بيانات التقويم: " : "Calendar data source: "}
         <a
           href="https://showmytrades.com/tools/economic-calendar"
           target="_blank"
-          rel="noreferrer"
-          className="text-[#D7B65F] transition hover:text-[#E8D095]"
+          rel="noopener noreferrer"
+          className="text-[#c5a45e] underline underline-offset-4"
         >
-          {labels.attribution}
+          ShowMyTrades
         </a>
-      </div>
+      </p>
     </section>
   );
 }
