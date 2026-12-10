@@ -113,7 +113,7 @@ export default async function MarketsPage({
 
         {/* INTRODUCTION */}
 
-        <section className="mx-auto max-w-6xl px-6 pb-12 pt-20">
+        <section className="mx-auto max-w-6xl px-6 pb-10 pt-16">
 
           <p className="mb-5 text-xs font-semibold tracking-[0.3em] text-[#D7B65F]">
             BORSA VIEW / MARKETS
@@ -127,17 +127,17 @@ export default async function MarketsPage({
 
           <p className="mt-7 max-w-3xl text-sm leading-9 text-gray-300 md:text-base">
             {isArabic
-              ? "تابع حركة الأسواق المالية من خلال رسوم بيانية تفاعلية تعرض أسعار الذهب وأهم أزواج العملات العالمية. استكشف حركة الأسعار، وغيّر الأطر الزمنية، واستخدم أدوات الرسم والمؤشرات الفنية لفهم تحركات السوق."
-              : "Follow financial markets through interactive charts covering gold and major global currency pairs. Explore price movements, timeframes and technical charting tools."}
+              ? "تابع حركة الأسواق المالية من خلال رسوم بيانية تفاعلية تعرض أسعار الذهب وأهم أزواج العملات العالمية. استكشف حركة الأسعار والمؤشرات الفنية لفهم تحركات السوق."
+              : "Follow financial markets through interactive charts covering gold and major global currency pairs. Explore price movements and technical indicators."}
           </p>
 
         </section>
 
         {/* GOLD SECTION */}
 
-        <section className="mx-auto max-w-6xl px-6 pb-20">
+        <section className="mx-auto max-w-6xl px-5 pb-16">
 
-          <div className="mb-8">
+          <div className="mb-6">
 
             <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-[#D7B65F]">
               01 / PRECIOUS METALS
@@ -155,11 +155,9 @@ export default async function MarketsPage({
 
           </div>
 
-          {/* GOLD CHART */}
+          <article className="overflow-hidden rounded-xl border border-[#D7B65F]/40 bg-[#050505] shadow-[0_0_30px_rgba(215,182,95,0.06)]">
 
-          <div className="overflow-hidden rounded-xl border border-[#D7B65F]/40 bg-[#050505] shadow-[0_0_30px_rgba(215,182,95,0.06)]">
-
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D7B65F]/20 bg-black/80 px-5 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D7B65F]/20 bg-black/80 px-4 py-3">
 
               <div>
                 <h3 className="font-bold text-[#D7B65F]">
@@ -179,24 +177,24 @@ export default async function MarketsPage({
 
             </div>
 
-            <div className="p-1">
+            <div className="p-2">
               <TradingViewChart
                 symbol="OANDA:XAUUSD"
                 interval="D"
                 locale={isArabic ? "ar" : "en"}
-                height={520}
+                height={270}
               />
             </div>
 
-          </div>
+          </article>
 
         </section>
 
         {/* CURRENCIES SECTION */}
 
-        <section className="mx-auto max-w-6xl px-6 pb-20">
+        <section className="mx-auto max-w-6xl px-5 pb-16">
 
-          <div className="mb-9">
+          <div className="mb-7">
 
             <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-[#D7B65F]">
               02 / FOREX MARKETS
@@ -208,13 +206,13 @@ export default async function MarketsPage({
 
             <p className="mt-3 text-sm leading-8 text-gray-400">
               {isArabic
-                ? "استكشف حركة أزواج العملات الأكثر متابعة في سوق الفوركس من خلال شاشات بيانية مستقلة."
-                : "Explore major forex pairs through individual interactive charts."}
+                ? "استكشف حركة أزواج العملات الأكثر متابعة في سوق الفوركس."
+                : "Explore major forex pairs through individual charts."}
             </p>
 
           </div>
 
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
 
             {currencies.map((currency, index) => (
 
@@ -223,7 +221,7 @@ export default async function MarketsPage({
                 className="overflow-hidden rounded-xl border border-[#D7B65F]/30 bg-[#050505] shadow-[0_8px_25px_rgba(0,0,0,0.5)]"
               >
 
-                <div className="flex items-center justify-between gap-3 border-b border-[#D7B65F]/20 bg-black/80 px-5 py-4">
+                <div className="flex items-center justify-between gap-3 border-b border-[#D7B65F]/20 bg-black/80 px-4 py-3">
 
                   <div>
                     <h3 className="font-bold text-[#D7B65F]">
@@ -241,12 +239,12 @@ export default async function MarketsPage({
 
                 </div>
 
-                <div className="p-1">
+                <div className="p-2">
                   <TradingViewChart
                     symbol={currency.symbol}
                     interval="D"
                     locale={isArabic ? "ar" : "en"}
-                    height={350}
+                    height={230}
                   />
                 </div>
 
@@ -260,7 +258,7 @@ export default async function MarketsPage({
 
         {/* INFORMATION NOTE */}
 
-        <section className="mx-auto max-w-6xl px-6 pb-20">
+        <section className="mx-auto max-w-6xl px-5 pb-16">
 
           <div className="border border-[#D7B65F]/20 bg-black/70 p-6 md:p-8">
 
@@ -276,8 +274,8 @@ export default async function MarketsPage({
 
             <p className="mt-4 text-sm leading-8 text-gray-400">
               {isArabic
-                ? "تعرض الرسوم البيانية من خلال خدمة TradingView. قد تختلف سرعة تحديث البيانات ومستوى تأخيرها بحسب مزود البيانات والسوق. تُقدم الرسوم لأغراض المتابعة والتعلم، ولا تمثل توصية بالشراء أو البيع."
-                : "Charts are provided through TradingView. Data update frequency and delays may vary by market and data provider. Charts are presented for informational and educational purposes, not as buy or sell recommendations."}
+                ? "تعرض الرسوم البيانية والتحليلات الفنية من خلال خدمة TradingView. قد تختلف سرعة تحديث البيانات ومستوى تأخيرها بحسب مزود البيانات والسوق. التصنيفات الفنية أدوات مساعدة لفهم المؤشرات وليست توصيات مضمونة بالشراء أو البيع."
+                : "Charts and technical ratings are provided through TradingView. Data update frequency and delays may vary by market and provider. Technical ratings are tools for understanding indicators, not guaranteed buy or sell recommendations."}
             </p>
 
           </div>
