@@ -1,14 +1,12 @@
-
+h
 import { setRequestLocale } from "next-intl/server";
 import Link from "next/link";
-import TradingViewChart from "@/components/TradingViewChart";
-import TechnicalAnalysisWidget from "@/components/TechnicalAnalysisWidget";
 
-export default async function MarketsPage({
-  params,
-}: {
+type HomePageProps = {
   params: Promise<{ locale: string }>;
-}) {
+};
+
+export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
@@ -24,79 +22,75 @@ export default async function MarketsPage({
     { ar: "الاقتصاد", en: "Economy", href: "/economy" },
   ];
 
-  const currencies = [
+  const cards = [
     {
-      symbol: "FX:EURUSD",
-      name: "EUR / USD",
-      ar: "اليورو مقابل الدولار",
-      investingId: "1",
+      title: "الأسواق",
+      subtitle: "Markets",
+      description: "تابع حركة الأسواق المالية وأهم أزواج العملات.",
+      descriptionEn: "Follow financial markets and major currency pairs.",
+      image: "/images/markets.png",
+      href: "/markets",
     },
     {
-      symbol: "FX:GBPUSD",
-      name: "GBP / USD",
-      ar: "الجنيه الإسترليني مقابل الدولار",
-      investingId: "2",
+      title: "الأخبار والتحليلات",
+      subtitle: "News & Analysis",
+      description: "تابع أهم الأخبار الاقتصادية وتأثيرها على الأسواق.",
+      descriptionEn: "Follow important economic news and market analysis.",
+      image: "/images/news.png",
+      href: "/news",
     },
     {
-      symbol: "FX:USDJPY",
-      name: "USD / JPY",
-      ar: "الدولار مقابل الين الياباني",
-      investingId: "3",
+      title: "ابدأ رحلة استثمارية",
+      subtitle: "Start Trading",
+      description: "اكتشف الخطوات الأولى لفهم عالم الأسواق المالية.",
+      descriptionEn: "Discover the first steps to understanding financial markets.",
+      image: "/images/Add%20start%20trading%20button.png",
+      href: "/contact",
     },
     {
-      symbol: "FX:USDCHF",
-      name: "USD / CHF",
-      ar: "الدولار مقابل الفرنك السويسري",
-      investingId: "5",
-    },
-    {
-      symbol: "FX:AUDUSD",
-      name: "AUD / USD",
-      ar: "الدولار الأسترالي مقابل الدولار",
-      investingId: null,
-    },
-    {
-      symbol: "FX:USDCAD",
-      name: "USD / CAD",
-      ar: "الدولار مقابل الدولار الكندي",
-      investingId: null,
+      title: "أكاديمية التداول",
+      subtitle: "Trading Academy",
+      description: "تعلم أساسيات التداول والاستراتيجيات وإدارة المال.",
+      descriptionEn: "Learn trading basics, strategies and money management.",
+      image: "/images/academy.png",
+      href: "/academy",
     },
   ];
 
   return (
     <main
       dir={isArabic ? "rtl" : "ltr"}
-      className="relative min-h-screen overflow-hidden bg-[#050505] text-[#F3F0E8]"
+      className="min-h-screen overflow-hidden bg-black text-[#F3F0E8]"
       style={{
         backgroundImage: "url('/images/Add%20background-main.png')",
         backgroundSize: "cover",
-        backgroundPosition: "center",
+        backgroundPosition: "center top",
         backgroundAttachment: "fixed",
       }}
     >
-      <div className="absolute inset-0 bg-black/85" />
+      <div className="min-h-screen bg-black/75">
 
-      <div className="relative z-10">
         {/* HEADER */}
-        <header className="border-b border-[#D7B65F]/20 bg-black/95">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4">
+        <header className="sticky top-0 z-50 border-b border-[#D7B65F]/20 bg-[#050505]/95 backdrop-blur-md">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+
             <Link href="/" className="flex shrink-0 items-center gap-2">
               <img
                 src="/logo-icon.png"
                 alt="BorsaView"
-                className="h-9 w-9 object-contain"
+                className="h-8 w-8 object-contain"
               />
-              <span className="text-xl font-bold tracking-wider text-[#D7B65F]">
+              <span className="text-lg font-bold tracking-wide text-[#D7B65F] sm:text-xl">
                 BorsaView
               </span>
             </Link>
 
-            <nav className="hidden items-center gap-5 lg:flex">
+            <nav className="hidden items-center gap-4 xl:flex">
               {navigation.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="whitespace-nowrap text-xs font-medium text-gray-300 transition hover:text-[#D7B65F]"
+                  className="whitespace-nowrap text-[11px] font-medium text-gray-300 transition hover:text-[#D7B65F]"
                 >
                   {isArabic ? item.ar : item.en}
                 </Link>
@@ -105,171 +99,177 @@ export default async function MarketsPage({
 
             <Link
               href={isArabic ? "/en" : "/ar"}
-              className="shrink-0 rounded-md border border-[#D7B65F]/40 px-3 py-2 text-xs text-[#D7B65F] transition hover:bg-[#D7B65F] hover:text-black"
+              className="shrink-0 rounded-md border border-[#D7B65F]/40 px-3 py-2 text-[10px] text-[#D7B65F] transition hover:bg-[#D7B65F] hover:text-black"
             >
               {isArabic ? "English" : "العربية"}
             </Link>
           </div>
+
+          <nav className="flex gap-5 overflow-x-auto border-t border-white/5 px-4 py-2 xl:hidden">
+            {navigation.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="shrink-0 whitespace-nowrap text-[10px] text-gray-400 transition hover:text-[#D7B65F]"
+              >
+                {isArabic ? item.ar : item.en}
+              </Link>
+            ))}
+          </nav>
         </header>
 
-        {/* INTRODUCTION */}
-        <section className="mx-auto max-w-6xl px-6 pb-10 pt-16">
-          <p className="mb-5 text-xs font-semibold tracking-[0.3em] text-[#D7B65F]">
-            BORSA VIEW / MARKETS
-          </p>
+        {/* HERO */}
+        <section
+          className="relative flex min-h-[490px] items-center justify-center bg-cover bg-center px-5 py-20 text-center sm:min-h-[570px]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to bottom, rgba(0,0,0,.35), rgba(0,0,0,.82)), url('/images/Add%20background-main.png')",
+          }}
+        >
+          <div className="relative z-10 mx-auto max-w-4xl">
 
-          <h1 className="text-3xl font-bold leading-relaxed md:text-5xl">
-            {isArabic ? "السوق الآن" : "Markets Now"}
-          </h1>
+            <img
+              src="/logo-full.png"
+              alt="BorsaView"
+              className="mx-auto mb-8 max-h-24 max-w-[230px] object-contain sm:max-h-28"
+            />
 
-          <div className="mt-6 h-[2px] w-20 bg-[#D7B65F]" />
+            <p className="mb-4 text-[10px] font-semibold tracking-[0.35em] text-[#D7B65F] sm:text-xs">
+              BORSA VIEW
+            </p>
 
-          <p className="mt-7 max-w-3xl text-sm leading-9 text-gray-300 md:text-base">
-            {isArabic
-              ? "تابع حركة الأسواق المالية من خلال رسوم بيانية تفاعلية تعرض أسعار الذهب وأهم أزواج العملات العالمية. استكشف حركة الأسعار والمؤشرات الفنية لفهم تحركات السوق."
-              : "Follow financial markets through interactive charts covering gold and major global currency pairs. Explore price movements and technical indicators."}
-          </p>
+            <h1 className="text-3xl font-bold leading-relaxed text-white sm:text-5xl md:text-6xl">
+              {isArabic ? (
+                <>
+                  ما وراء الأرقام
+                  <span className="block text-[#D7B65F]">
+                    تبدأ الرؤية
+                  </span>
+                </>
+              ) : (
+                <>
+                  See Beyond
+                  <span className="block text-[#D7B65F]">
+                    The Numbers
+                  </span>
+                </>
+              )}
+            </h1>
+
+            <div className="mx-auto mt-7 h-[2px] w-20 bg-[#D7B65F]" />
+
+            <p className="mx-auto mt-7 max-w-2xl text-sm leading-8 text-gray-300 sm:text-base">
+              {isArabic
+                ? "رؤية أوضح للأسواق المالية، ومعرفة تساعدك على فهم حركة المال."
+                : "A clearer view of financial markets and knowledge to understand the movement of money."}
+            </p>
+
+            <Link
+              href="/markets"
+              className="mt-9 inline-flex items-center justify-center rounded-md border border-[#D7B65F] bg-[#D7B65F] px-8 py-3 text-xs font-bold text-black transition hover:bg-transparent hover:text-[#D7B65F]"
+            >
+              {isArabic ? "ابدأ رحلة استثمارية" : "Begin Your Investment Journey"}
+            </Link>
+          </div>
         </section>
 
-        {/* GOLD SECTION */}
-        <section className="mx-auto max-w-6xl px-5 pb-16">
-          <div className="mb-6">
-            <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-[#D7B65F]">
-              01 / PRECIOUS METALS
+        {/* FOUR MAIN CARDS */}
+        <section className="mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 sm:pt-16">
+          <div className="mb-10 text-center">
+            <p className="mb-3 text-[10px] font-semibold tracking-[0.3em] text-[#D7B65F]">
+              EXPLORE BORSA VIEW
             </p>
 
-            <h2 className="text-2xl font-bold md:text-3xl">
-              {isArabic ? "الذهب والمعادن الثمينة" : "Gold & Precious Metals"}
+            <h2 className="text-2xl font-bold text-white sm:text-3xl">
+              {isArabic ? "اكتشف عالم الأسواق" : "Explore the Markets"}
             </h2>
 
-            <p className="mt-3 text-sm text-gray-400">
-              {isArabic
-                ? "تابع حركة الذهب مقابل الدولار الأمريكي."
-                : "Follow gold against the US dollar."}
-            </p>
+            <div className="mx-auto mt-5 h-[2px] w-16 bg-[#D7B65F]" />
           </div>
 
-          <article className="overflow-hidden rounded-xl border border-[#D7B65F]/40 bg-[#050505] shadow-[0_0_30px_rgba(215,182,95,0.06)]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D7B65F]/20 bg-black/80 px-4 py-3">
-              <div>
-                <h3 className="font-bold text-[#D7B65F]">XAU / USD</h3>
-                <p className="mt-1 text-xs text-gray-400">
-                  {isArabic ? "الذهب مقابل الدولار" : "Gold / US Dollar"}
-                </p>
-              </div>
-
-              <span className="rounded-full border border-[#D7B65F]/30 px-3 py-1 text-[10px] text-[#D7B65F]">
-                GOLD
-              </span>
-            </div>
-
-            <div className="p-2">
-              <TradingViewChart
-                symbol="OANDA:XAUUSD"
-                interval="D"
-                locale={isArabic ? "ar" : "en"}
-                height={270}
-              />
-            </div>
-          </article>
-        </section>
-
-        {/* CURRENCIES SECTION */}
-        <section className="mx-auto max-w-6xl px-5 pb-16">
-          <div className="mb-7">
-            <p className="mb-3 text-xs font-semibold tracking-[0.25em] text-[#D7B65F]">
-              02 / FOREX MARKETS
-            </p>
-
-            <h2 className="text-2xl font-bold md:text-3xl">
-              {isArabic ? "العملات الرئيسية" : "Major Currencies"}
-            </h2>
-
-            <p className="mt-3 text-sm leading-8 text-gray-400">
-              {isArabic
-                ? "استكشف حركة أزواج العملات الأكثر متابعة في سوق الفوركس."
-                : "Explore major forex pairs through individual charts."}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-            {currencies.map((currency, index) => (
-              <article
-                key={currency.symbol}
-                className="overflow-hidden rounded-xl border border-[#D7B65F]/30 bg-[#050505] shadow-[0_8px_25px_rgba(0,0,0,0.5)]"
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {cards.map((card, index) => (
+              <Link
+                key={card.href}
+                href={card.href}
+                className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#D7B65F]/25 bg-black/75 transition duration-300 hover:-translate-y-1 hover:border-[#D7B65F]/70 hover:shadow-[0_0_25px_rgba(215,182,95,0.12)]"
               >
-                <div className="flex items-center justify-between gap-3 border-b border-[#D7B65F]/20 bg-black/80 px-4 py-3">
-                  <div>
-                    <h3 className="font-bold text-[#D7B65F]">
-                      {currency.name}
-                    </h3>
+                <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-[#080808]">
+                  <img
+                    src={card.image}
+                    alt={isArabic ? card.title : card.subtitle}
+                    className="h-full w-full object-contain transition duration-500 group-hover:scale-105"
+                  />
 
-                    <p className="mt-1 text-xs text-gray-400">
-                      {isArabic ? currency.ar : currency.name}
-                    </p>
-                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                </div>
 
-                  <span className="text-xs text-gray-500">
+                <div className="flex flex-1 flex-col border-t border-[#D7B65F]/15 p-4 text-center">
+                  <span className="mb-2 text-[9px] tracking-[0.2em] text-[#D7B65F]">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                </div>
 
-                <div className="p-2">
-                  <TradingViewChart
-                    symbol={currency.symbol}
-                    interval="D"
-                    locale={isArabic ? "ar" : "en"}
-                    height={230}
-                  />
-                </div>
+                  <h3 className="text-base font-bold text-white transition group-hover:text-[#D7B65F]">
+                    {isArabic ? card.title : card.subtitle}
+                  </h3>
 
-                {currency.investingId && (
-                  <TechnicalAnalysisWidget
-                    pairId={currency.investingId}
-                    pairName={currency.name}
-                    locale={locale}
-                  />
-                )}
-              </article>
+                  <p className="mt-3 text-[11px] leading-7 text-gray-400">
+                    {isArabic ? card.description : card.descriptionEn}
+                  </p>
+
+                  <span className="mt-5 text-[10px] font-semibold text-[#D7B65F]">
+                    {isArabic ? "اكتشف المزيد ←" : "Explore More →"}
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
         </section>
 
-        {/* INFORMATION NOTE */}
-        <section className="mx-auto max-w-6xl px-5 pb-16">
-          <div className="border border-[#D7B65F]/20 bg-black/70 p-6 md:p-8">
-            <p className="mb-3 text-xs font-bold tracking-widest text-[#D7B65F]">
-              BORSA VIEW / MARKET DATA
+        {/* INVESTMENT JOURNEY */}
+        <section className="mx-auto max-w-6xl px-5 pb-20">
+          <div className="relative overflow-hidden rounded-xl border border-[#D7B65F]/25 bg-black/80 px-6 py-12 text-center sm:px-12">
+            <p className="mb-4 text-[10px] font-semibold tracking-[0.3em] text-[#D7B65F]">
+              BORSA VIEW / YOUR NEXT STEP
             </p>
 
-            <h2 className="text-lg font-bold">
-              {isArabic ? "ملاحظة حول بيانات السوق" : "Market Data Notice"}
+            <h2 className="text-2xl font-bold leading-relaxed text-white sm:text-3xl">
+              {isArabic
+                ? "ابدأ رحلتك في فهم الأسواق"
+                : "Begin Your Investment Journey"}
             </h2>
 
-            <p className="mt-4 text-sm leading-8 text-gray-400">
+            <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-gray-400">
               {isArabic
-                ? "تعرض الرسوم البيانية من خلال TradingView، وتُعرض التقييمات الفنية المتاحة من Investing.com. قد تختلف سرعة تحديث البيانات بحسب السوق ومزود الخدمة. هذه القراءات أدوات معلوماتية وليست توصيات مضمونة."
-                : "Charts are provided by TradingView, while available technical ratings are provided by Investing.com. Data update frequency may vary by market and provider. These readings are informational tools, not guaranteed recommendations."}
+                ? "اكتشف الأسواق، تابع الأخبار، ووسّع معرفتك بعالم المال والتداول."
+                : "Explore markets, follow the news and expand your knowledge of finance and trading."}
             </p>
+
+            <Link
+              href="/markets"
+              className="mt-8 inline-flex rounded-md border border-[#D7B65F] px-7 py-3 text-xs font-semibold text-[#D7B65F] transition hover:bg-[#D7B65F] hover:text-black"
+            >
+              {isArabic ? "استكشف الأسواق" : "Explore Markets"}
+            </Link>
           </div>
         </section>
 
         {/* FOOTER */}
-        <footer className="border-t border-[#D7B65F]/15 bg-black px-6 py-9">
-          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 md:flex-row">
-            <Link href="/" className="flex items-center gap-3">
+        <footer className="border-t border-[#D7B65F]/20 bg-black/95 px-5 py-8">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 sm:flex-row">
+
+            <Link href="/" className="flex items-center gap-2">
               <img
                 src="/logo-icon.png"
-                alt=""
+                alt="BorsaView"
                 className="h-7 w-7 object-contain"
               />
-
-              <span className="font-bold tracking-wider text-[#D7B65F]">
+              <span className="font-bold tracking-wide text-[#D7B65F]">
                 BorsaView
               </span>
             </Link>
 
-            <p className="text-center text-xs text-gray-500">
+            <p className="text-center text-[10px] text-gray-500">
               © {new Date().getFullYear()} BorsaView.{" "}
               {isArabic ? "جميع الحقوق محفوظة." : "All rights reserved."}
             </p>
