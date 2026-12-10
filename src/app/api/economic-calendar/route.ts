@@ -1,3 +1,4 @@
+
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
@@ -8,9 +9,10 @@ export async function GET() {
       "https://showmytrades.com/api/public/calendar/v1"
     );
 
-    url.searchParams.set("currency", "USD,EUR,GBP");
+    // التركيز على الأحداث الأمريكية المؤثرة في الذهب
+    url.searchParams.set("currency", "USD");
     url.searchParams.set("impact", "high,medium");
-    url.searchParams.set("days", "7");
+    url.searchParams.set("days", "30");
     url.searchParams.set("format", "json");
 
     const response = await fetch(url.toString(), {
