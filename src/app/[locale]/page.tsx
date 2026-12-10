@@ -134,32 +134,80 @@ export default async function HomePage({ params }: Props) {
       dir={isArabic ? "rtl" : "ltr"}
       className="min-h-screen overflow-hidden bg-[#050505] text-[#F1EEE7]"
     >
-      {/* MAIN NAVIGATION */}
+      {/* HEADER */}
 
-      <header className="relative z-20 border-b border-[#B69A68]/20 bg-black/95">
+      <header className="relative z-30 border-b border-[#B69A68]/20 bg-black/95">
         <div className="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-5 py-4 lg:px-8">
-          <Link href="/" className="flex shrink-0 items-center gap-2">
-            <img
-              src="/logo-icon.png"
-              alt="BorsaView"
-              className="h-10 w-10 object-contain"
-            />
-            <span className="text-xl font-semibold tracking-wider text-[#C4A875]">
-              BorsaView
-            </span>
-          </Link>
+
+          {/* MOBILE MENU */}
+
+          <details className="group relative xl:hidden">
+            <summary
+              aria-label={isArabic ? "فتح القائمة" : "Open navigation"}
+              className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-lg border border-[#B69A68]/35 text-[#D0B47D] transition hover:bg-[#B69A68]/10 [&::-webkit-details-marker]:hidden"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-6 w-6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+              >
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </summary>
+
+            <div
+              className={`absolute top-14 z-50 w-64 overflow-hidden rounded-xl border border-[#B69A68]/40 bg-[#0B0B0B] p-2 shadow-2xl ${
+                isArabic ? "right-0" : "left-0"
+              }`}
+            >
+              {navigation.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`block rounded-lg px-4 py-3 text-sm transition hover:bg-[#B69A68]/10 hover:text-[#D0B47D] ${
+                    item.href === "/"
+                      ? "font-semibold text-[#D0B47D]"
+                      : "text-gray-300"
+                  }`}
+                >
+                  {isArabic ? item.ar : item.en}
+                </Link>
+              ))}
+            </div>
+          </details>
+
+          {/* DESKTOP NAVIGATION */}
 
           <nav className="hidden items-center gap-5 xl:flex">
             {navigation.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className="whitespace-nowrap text-[13px] text-gray-300 transition-colors duration-300 hover:text-[#C4A875]"
+                className="whitespace-nowrap text-[13px] text-gray-300 transition hover:text-[#C4A875]"
               >
                 {isArabic ? item.ar : item.en}
               </Link>
             ))}
           </nav>
+
+          {/* BRAND */}
+
+          <Link href="/" className="flex shrink-0 items-center gap-2">
+            <img
+              src="/logo-icon.png"
+              alt="BorsaView"
+              className="h-9 w-9 object-contain"
+            />
+
+            <span className="text-xl font-semibold tracking-wider text-[#C4A875]">
+              BorsaView
+            </span>
+          </Link>
+
+          {/* LANGUAGE */}
 
           <Link
             href={isArabic ? "/en" : "/ar"}
@@ -170,48 +218,44 @@ export default async function HomePage({ params }: Props) {
         </div>
       </header>
 
-      {/* LUXURY MAIN FRAME */}
+      {/* MAIN LUXURY FRAME */}
 
-      <section className="relative mx-auto max-w-[1500px] px-4 py-8 sm:px-6 md:px-8 md:py-12 lg:px-10 lg:py-14">
+      <section className="mx-auto max-w-[1500px] px-3 py-5 sm:px-6 sm:py-8 md:px-8 lg:px-10">
 
-        <div className="relative overflow-hidden rounded-[22px] border border-[#A78B5D]/60 bg-gradient-to-br from-[#15130F] via-[#090909] to-[#11100D] shadow-[0_20px_80px_rgba(0,0,0,0.65)]">
-
-          {/* FRAME LIGHT */}
-
-          <div className="pointer-events-none absolute inset-0 rounded-[22px] ring-1 ring-inset ring-white/[0.035]" />
+        <div className="relative overflow-hidden rounded-[18px] border border-[#A78B5D]/60 bg-gradient-to-br from-[#15130F] via-[#090909] to-[#11100D] shadow-[0_20px_80px_rgba(0,0,0,0.65)] md:rounded-[22px]">
 
           {/* INNER HEADER */}
 
-          <div className="relative flex items-center justify-between gap-4 border-b border-[#B69A68]/15 px-5 py-5 sm:px-8 md:px-10">
+          <div className="relative z-20 flex items-center justify-between gap-3 border-b border-[#B69A68]/15 px-4 py-4 sm:px-8 md:px-10 md:py-5">
 
             <div className="flex items-center gap-3">
-              <span className="text-sm font-semibold tracking-[0.28em] text-[#C4A875] sm:text-base">
+              <span className="text-sm font-semibold tracking-[0.25em] text-[#C4A875] sm:text-base">
                 BORSA<span className="text-white">VIEW</span>
               </span>
 
               <span className="hidden h-px w-10 bg-[#B69A68]/50 sm:block md:w-20" />
             </div>
 
-            <span className="hidden text-[10px] tracking-[0.22em] text-gray-500 sm:block">
+            <span className="hidden text-[10px] tracking-[0.2em] text-gray-500 md:block">
               FINANCIAL MARKETS · ECONOMY · INSIGHT
             </span>
 
             <Link
               href="/markets"
-              className="rounded-full border border-[#B69A68]/60 px-4 py-2 text-xs text-[#D0B47D] transition duration-300 hover:bg-[#B69A68]/10"
+              className="rounded-full border border-[#B69A68]/60 px-3 py-2 text-[11px] text-[#D0B47D] transition hover:bg-[#B69A68]/10 sm:px-4 sm:text-xs"
             >
               {isArabic ? "استكشف الأسواق" : "Explore Markets"}
             </Link>
           </div>
 
-          {/* HERO AREA */}
+          {/* HERO */}
 
-          <div className="relative grid min-h-[350px] items-center md:min-h-[400px] lg:grid-cols-2">
+          <div className="relative min-h-[570px] overflow-hidden sm:min-h-[600px] md:min-h-[490px] lg:min-h-[510px]">
 
-            {/* HERO BACKGROUND */}
+            {/* BACKGROUND */}
 
             <div
-              className="pointer-events-none absolute inset-0 opacity-55"
+              className="absolute inset-0 opacity-55"
               style={{
                 backgroundImage:
                   "url('/images/Add%20background-main.png')",
@@ -220,38 +264,38 @@ export default async function HomePage({ params }: Props) {
               }}
             />
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#080808]/95 via-[#080808]/65 to-[#080808]/35" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/35 to-black/80" />
 
             {/* HERO TEXT */}
 
             <div
-              className={`relative z-10 px-6 py-12 sm:px-10 md:px-14 lg:py-16 ${
+              className={`relative z-10 px-6 pt-12 pb-40 sm:px-10 sm:pt-16 md:px-12 md:pb-36 lg:max-w-[72%] lg:px-14 lg:pt-16 lg:pb-28 ${
                 isArabic ? "text-right" : "text-left"
               }`}
             >
-              <p className="mb-5 text-[10px] font-medium tracking-[0.35em] text-[#C4A875] sm:text-xs">
+              <p className="mb-4 text-[10px] font-medium tracking-[0.3em] text-[#C4A875] sm:text-xs">
                 FINANCIAL MARKETS · ECONOMY · INSIGHT
               </p>
 
-              <h1 className="max-w-2xl text-4xl font-semibold leading-[1.45] tracking-tight sm:text-5xl md:text-6xl">
+              <h1 className="text-4xl font-semibold leading-[1.4] tracking-tight sm:text-5xl md:text-6xl">
                 {isArabic ? (
                   <>
-                    ما وراء الأرقام،
+                    ما وراء الأرقام
                     <span className="block text-[#C5A875]">
-                      تبدأ الرؤية.
+                      تبدأ الرؤية
                     </span>
                   </>
                 ) : (
                   <>
                     See Beyond
                     <span className="block text-[#C5A875]">
-                      The Numbers.
+                      The Numbers
                     </span>
                   </>
                 )}
               </h1>
 
-              <p className="mt-6 max-w-xl text-sm leading-8 text-gray-300 sm:text-base md:text-lg">
+              <p className="mt-5 max-w-xl text-sm leading-8 text-gray-300 sm:text-base md:text-lg">
                 {isArabic
                   ? "من الأسواق العالمية إلى التحليلات المتقدمة، منصة احترافية تمنحك رؤية أوسع لاتخاذ قرارات أفضل."
                   : "From global markets to advanced analysis, discover a professional platform designed to give you a broader perspective."}
@@ -259,7 +303,7 @@ export default async function HomePage({ params }: Props) {
 
               <Link
                 href="/markets"
-                className="mt-8 inline-flex items-center gap-4 rounded-full border border-[#B69A68]/70 px-6 py-3 text-sm text-[#D0B47D] transition duration-300 hover:bg-[#B69A68]/10"
+                className="mt-7 inline-flex items-center gap-4 rounded-full border border-[#B69A68]/70 px-5 py-3 text-sm text-[#D0B47D] transition duration-300 hover:bg-[#B69A68]/10 sm:px-6"
               >
                 {isArabic ? "اكتشف الأسواق" : "Explore Markets"}
                 <span aria-hidden="true">
@@ -268,22 +312,27 @@ export default async function HomePage({ params }: Props) {
               </Link>
             </div>
 
-            {/* BRAND IMAGE */}
+            {/* LOGO IN THE EMPTY CORNER */}
 
-            <div className="relative z-10 flex items-center justify-center px-8 pb-12 lg:px-10 lg:py-10">
+            <div
+              className={`pointer-events-none absolute bottom-7 z-10 flex items-end ${
+                isArabic ? "left-5 sm:left-8 md:left-10" : "right-5 sm:right-8 md:right-10"
+              }`}
+            >
               <img
                 src="/logo-full.png"
                 alt="BorsaView"
-                className="h-auto w-full max-w-[220px] object-contain opacity-90 drop-shadow-[0_0_35px_rgba(182,154,104,0.15)] sm:max-w-[270px] md:max-w-[310px] lg:max-w-[350px]"
+                className="h-auto w-[105px] object-contain opacity-90 drop-shadow-[0_0_25px_rgba(182,154,104,0.15)] sm:w-[150px] md:w-[190px] lg:w-[260px]"
               />
             </div>
+
           </div>
 
-          {/* DIVIDER */}
+          {/* GOLD DIVIDER */}
 
-          <div className="mx-6 h-px bg-gradient-to-r from-transparent via-[#B69A68]/40 to-transparent sm:mx-10" />
+          <div className="mx-5 h-px bg-gradient-to-r from-transparent via-[#B69A68]/40 to-transparent sm:mx-10" />
 
-          {/* FOUR FEATURE SECTIONS */}
+          {/* FEATURE CARDS */}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
 
@@ -292,24 +341,21 @@ export default async function HomePage({ params }: Props) {
                 key={item.href}
                 href={item.href}
                 aria-label={isArabic ? item.title : item.english}
-                className={`group relative flex min-h-[205px] flex-col items-center justify-center px-6 py-9 text-center transition duration-300 hover:bg-[#B69A68]/[0.045] md:min-h-[220px] md:py-10 ${
-                  index !== 0
-                    ? "border-t border-[#B69A68]/20 sm:border-t-0"
-                    : ""
-                } ${
-                  index % 2 !== 0
-                    ? "sm:border-s border-[#B69A68]/20"
-                    : ""
-                } ${
-                  index >= 2
-                    ? "lg:border-t-0"
-                    : ""
-                } lg:border-t-0 lg:border-s lg:border-[#B69A68]/25 first:lg:border-s-0
+                className={`
+                  group relative flex min-h-[205px] flex-col items-center justify-center px-5 py-9 text-center
+                  transition duration-300 hover:bg-[#B69A68]/[0.045]
+                  md:min-h-[225px] md:py-10
+                  ${index > 0 ? "border-t border-[#B69A68]/20" : ""}
+                  ${index % 2 === 1 ? "sm:border-s" : ""}
+                  ${index >= 2 ? "sm:border-t" : "sm:border-t-0"}
+                  lg:border-t-0 lg:border-s lg:border-[#B69A68]/25
+                  lg:first:border-s-0
                 `}
               >
+
                 {/* NUMBER */}
 
-                <span className="absolute top-5 text-[10px] tracking-[0.25em] text-[#B69A68]/45">
+                <span className="absolute top-5 text-[10px] tracking-[0.25em] text-[#B69A68]/55">
                   {item.number}
                 </span>
 
@@ -321,7 +367,7 @@ export default async function HomePage({ params }: Props) {
 
                 {/* TITLE */}
 
-                <h2 className="text-lg font-medium text-[#D2B783] transition-colors duration-300 group-hover:text-[#E4D1A8] md:text-xl">
+                <h2 className="text-lg font-medium text-[#D2B783] transition group-hover:text-[#E4D1A8] md:text-xl">
                   {isArabic ? item.title : item.english}
                 </h2>
 
@@ -331,19 +377,18 @@ export default async function HomePage({ params }: Props) {
                   {isArabic ? item.description : item.descriptionEn}
                 </p>
 
-                {/* BOTTOM ACCENT */}
+                {/* SUBTLE ACCENT */}
 
-                <span className="mt-5 h-px w-16 bg-gradient-to-r from-transparent via-[#B69A68]/70 to-transparent transition-all duration-300 group-hover:w-24" />
+                <span className="mt-5 h-px w-14 bg-gradient-to-r from-transparent via-[#B69A68]/60 to-transparent transition-all duration-300 group-hover:w-24" />
 
               </Link>
             ))}
 
           </div>
-
         </div>
       </section>
 
-      {/* LOWER SECTION */}
+      {/* INVESTMENT JOURNEY */}
 
       <section className="mx-auto max-w-[1500px] px-5 pb-12 sm:px-8 md:pb-16">
         <div className="border-t border-[#B69A68]/15 pt-9 text-center">
