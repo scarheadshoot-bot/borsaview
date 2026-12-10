@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
@@ -5,8 +6,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { cairo, inter } from "@/lib/fonts";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+import SiteChrome from "@/components/layout/SiteChrome";
 import "../globals.css";
 
 type Props = {
@@ -22,16 +22,31 @@ export async function generateMetadata({
   params,
 }: Pick<Props, "params">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Meta" });
+
+  const t = await getTranslations({
+    locale,
+    namespace: "Meta",
+  });
+
   return {
-    title: { default: t("title"), template: "%s | BorsaView" },
+    title: {
+      default: t("title"),
+      template: "%s | BorsaView",
+    },
     description: t("description"),
   };
 }
 
-export default async function LocaleLayout({ children, params }: Props) {
+export default async function LocaleLayout({
+  children,
+  params,
+}: Props) {
   const { locale } = await params;
-  if (!hasLocale(routing.locales, locale)) notFound();
+
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
+
   setRequestLocale(locale);
 
   const dir = locale === "ar" ? "rtl" : "ltr";
@@ -44,9 +59,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     >
       <body className="flex min-h-screen flex-col bg-background text-foreground">
         <NextIntlClientProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <SiteChrome>{children}</SiteChrome>
         </NextIntlClientProvider>
       </body>
     </html>
