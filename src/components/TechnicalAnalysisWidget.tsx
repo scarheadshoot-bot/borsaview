@@ -9,13 +9,13 @@ type Props = {
 };
 
 const intervals = [
-  { value: "1m", ar: "دقيقة", en: "1 Min" },
-  { value: "5m", ar: "5 دقائق", en: "5 Min" },
-  { value: "1h", ar: "ساعة", en: "1 Hour" },
-  { value: "4h", ar: "4 ساعات", en: "4 Hours" },
-  { value: "1D", ar: "يومي", en: "1 Day" },
-  { value: "1W", ar: "أسبوعي", en: "1 Week" },
-  { value: "1M", ar: "شهري", en: "1 Month" },
+  { value: "1m", ar: "1د", en: "1m" },
+  { value: "5m", ar: "5د", en: "5m" },
+  { value: "1h", ar: "1س", en: "1h" },
+  { value: "4h", ar: "4س", en: "4h" },
+  { value: "1D", ar: "يوم", en: "1D" },
+  { value: "1W", ar: "أسبوع", en: "1W" },
+  { value: "1M", ar: "شهر", en: "1M" },
 ];
 
 export default function TechnicalAnalysisWidget({
@@ -39,13 +39,13 @@ export default function TechnicalAnalysisWidget({
     container.id = containerId;
     container.className = "tradingview-widget-container";
     container.style.width = "100%";
-    container.style.height = "220px";
+    container.style.height = "145px";
     container.style.overflow = "hidden";
 
     const widget = document.createElement("div");
     widget.className = "tradingview-widget-container__widget";
     widget.style.width = "100%";
-    widget.style.height = "220px";
+    widget.style.height = "145px";
 
     const script = document.createElement("script");
     script.src =
@@ -60,7 +60,7 @@ export default function TechnicalAnalysisWidget({
       interval: activeInterval,
       disableInterval: true,
       width: "100%",
-      height: 220,
+      height: 145,
       symbol,
       showIntervalTabs: false,
     });
@@ -75,23 +75,18 @@ export default function TechnicalAnalysisWidget({
   }, [symbol, isArabic, activeInterval, containerId]);
 
   return (
-    <section className="w-full overflow-hidden rounded-xl border border-[#b89445]/30 bg-[#080808]">
-      <div className="flex items-center justify-between gap-2 border-b border-[#b89445]/20 px-3 py-3">
-        <div className="min-w-0">
-          <h3 className="text-sm font-semibold text-[#d6b66b]">
-            {isArabic ? "التحليل الفني" : "Technical Analysis"}
-          </h3>
-          <p className="mt-1 text-[11px] text-gray-500">
-            {isArabic ? "ملخص المؤشرات الفنية" : "Technical indicators summary"}
-          </p>
-        </div>
+    <section className="w-full overflow-hidden rounded-lg border border-[#b89445]/25 bg-[#080808]">
+      <div className="flex items-center justify-between gap-2 px-3 pt-2">
+        <span className="text-xs font-semibold text-[#d6b66b]">
+          {isArabic ? "التحليل الفني" : "Technical Analysis"}
+        </span>
 
-        <span className="shrink-0 rounded-full border border-[#b89445]/30 px-2 py-1 text-[10px] text-gray-400">
+        <span className="text-[9px] text-gray-500">
           TradingView
         </span>
       </div>
 
-      <div className="grid grid-cols-4 gap-1.5 p-3 sm:grid-cols-7">
+      <div className="flex gap-1 overflow-x-auto px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {intervals.map((item) => {
           const selected = activeInterval === item.value;
 
@@ -101,10 +96,10 @@ export default function TechnicalAnalysisWidget({
               type="button"
               onClick={() => setActiveInterval(item.value)}
               aria-pressed={selected}
-              className={`rounded-md border px-1 py-2 text-[11px] transition-colors ${
+              className={`shrink-0 rounded border px-2.5 py-1 text-[10px] transition-colors ${
                 selected
                   ? "border-[#d6b66b] bg-[#b89445]/15 text-[#e6c77d]"
-                  : "border-white/10 bg-white/[0.03] text-gray-400 hover:border-[#b89445]/50 hover:text-[#d6b66b]"
+                  : "border-white/10 text-gray-400 hover:border-[#b89445]/50"
               }`}
             >
               {isArabic ? item.ar : item.en}
@@ -115,15 +110,9 @@ export default function TechnicalAnalysisWidget({
 
       <div
         ref={hostRef}
-        className="w-full overflow-hidden bg-transparent"
-        style={{ height: 220 }}
+        className="w-full overflow-hidden"
+        style={{ height: 145 }}
       />
-
-      <p className="px-3 pb-3 text-center text-[10px] leading-5 text-gray-500">
-        {isArabic
-          ? "القراءة ملخص آلي للمؤشرات الفنية، وليست توصية استثمارية أو ضماناً لاتجاه السوق."
-          : "Automated technical summary, not investment advice or a guarantee of market direction."}
-      </p>
     </section>
   );
 }
