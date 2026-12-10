@@ -193,7 +193,7 @@ export default async function HomePage({ params }: Props) {
             ))}
           </nav>
 
-          {/* BRAND */}
+          {/* SMALL HEADER LOGO */}
 
           <Link href="/" className="flex shrink-0 items-center gap-2">
             <img
@@ -260,10 +260,26 @@ export default async function HomePage({ params }: Props) {
 
             <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/35 to-black/80" />
 
+            {/* LARGE LOGO - TOP CORNER */}
+
+            <div
+              className={`pointer-events-none absolute top-6 z-20 ${
+                isArabic
+                  ? "right-6 sm:right-10 md:right-12"
+                  : "left-6 sm:left-10 md:left-12"
+              }`}
+            >
+              <img
+                src="/logo-full.png"
+                alt="BorsaView"
+                className="h-auto w-[105px] object-contain opacity-95 drop-shadow-[0_0_20px_rgba(182,154,104,0.2)] sm:w-[135px] md:w-[165px] lg:w-[190px]"
+              />
+            </div>
+
             {/* HERO TEXT */}
 
             <div
-              className={`relative z-10 px-6 pt-12 pb-40 sm:px-10 sm:pt-16 md:px-12 md:pb-36 lg:max-w-[72%] lg:px-14 lg:pt-16 lg:pb-28 ${
+              className={`relative z-10 px-6 pt-36 pb-24 sm:px-10 sm:pt-40 md:px-12 md:pt-40 lg:max-w-[72%] lg:px-14 lg:pt-40 ${
                 isArabic ? "text-right" : "text-left"
               }`}
             >
@@ -296,30 +312,13 @@ export default async function HomePage({ params }: Props) {
               </p>
 
             </div>
-
-            {/* LOGO */}
-
-            <div
-              className={`pointer-events-none absolute bottom-7 z-10 flex items-end ${
-                isArabic
-                  ? "left-5 sm:left-8 md:left-10"
-                  : "right-5 sm:right-8 md:right-10"
-              }`}
-            >
-              <img
-                src="/logo-full.png"
-                alt="BorsaView"
-                className="h-auto w-[105px] object-contain opacity-90 drop-shadow-[0_0_25px_rgba(182,154,104,0.15)] sm:w-[150px] md:w-[190px] lg:w-[260px]"
-              />
-            </div>
-
           </div>
 
           {/* GOLD DIVIDER */}
 
           <div className="mx-5 h-px bg-gradient-to-r from-transparent via-[#B69A68]/40 to-transparent sm:mx-10" />
 
-          {/* FEATURE CARDS */}
+          {/* FOUR FEATURE CARDS */}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
 
