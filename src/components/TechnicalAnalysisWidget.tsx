@@ -4,61 +4,79 @@
 import { useEffect, useRef, useState } from "react";
 
 type TechnicalAnalysisWidgetProps = {
-  pairId: string | number | null;
+  pairId?: string | number | null;
   pairName: string;
   symbol?: string;
   locale?: string;
 };
 
-const symbols: Record<string, string> = {
+type IntervalOption = {
+  value: string;
+  ar: string;
+  en: string;
+};
+
+const intervals: IntervalOption[] = [
+  { value: "5m", ar: "5 دقائق", en: "5 min" },
+  { value: "15m", ar: "15 دقيقة", en: "15 min" },
+  { value: "1h", ar: "ساعة", en: "1 hour" },
+  { value: "1D", ar: "يومي", en: "Daily" },
+  { value: "1W", ar: "أسبوعي", en: "Weekly" },
+  { value: "1M", ar: "شهري", en: "Monthly" },
+];
+
+const symbolMap: Record<string, string> = {
+  "XAU/USD": "OANDA:XAUUSD",
   "EUR/USD": "FX:EURUSD",
   "GBP/USD": "FX:GBPUSD",
   "USD/JPY": "FX:USDJPY",
   "USD/CHF": "FX:USDCHF",
   "AUD/USD": "FX:AUDUSD",
   "USD/CAD": "FX:USDCAD",
-  "XAU/USD": "OANDA:XAUUSD",
 };
 
 export default function TechnicalAnalysisWidget({
-  pairId,
   pairName,
   symbol,
   locale = "ar",
 }: TechnicalAnalysisWidgetProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [tvInterval, setTvInterval] = useState<"1W" | "1M">("1W");
-  const tradingViewRef = useRef<HTMLDivElement>(null);
+  const [selectedInterval, setSelectedInterval] = useState("1D");
+  const [reloadKey, setReloadKey] = useState(0);
+
+  const widgetRef = useRef<HTMLDivElement>(null);
 
   const isArabic = locale === "ar";
 
-  // استخدام الرمز المرسل، أو التعرف عليه من اسم الزوج تلقائياً
   const normalizedName = pairName.replace(/\s/g, "");
-  const resolvedSymbol = symbol || symbols[normalizedName];
+  const resolvedSymbol = symbol || symbolMap[normalizedName];
 
   useEffect(() => {
-    if (!isOpen || !resolvedSymbol || !tradingViewRef.current) {
+    if (!isOpen || !resolvedSymbol || !widgetRef.current) {
       return;
     }
 
-    const container = tradingViewRef.current;
+    const container = widgetRef.current;
     container.innerHTML = "";
 
     const widget = document.createElement("div");
     widget.className = "tradingview-widget-container__widget";
     widget.style.width = "100%";
+    widget.style.minHeight = "185px";
 
     const script = document.createElement("script");
+
     script.src =
       "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
+
     script.async = true;
     script.type = "text/javascript";
 
-    const config = {
-      interval: tvInterval,
+    const configuration = {
+      interval: selectedInterval,
       width: "100%",
-      height: "220",
-      isTransparent: true,
+      height: 190,
+      isTransparent: false,
       symbol: resolvedSymbol,
       showIntervalTabs: false,
       displayMode: "single",
@@ -66,7 +84,7 @@ export default function TechnicalAnalysisWidget({
       colorTheme: "dark",
     };
 
-    script.textContent = JSON.stringify(config);
+    script.textContent = JSON.stringify(configuration);
 
     container.appendChild(widget);
     container.appendChild(script);
@@ -74,45 +92,47 @@ export default function TechnicalAnalysisWidget({
     return () => {
       container.innerHTML = "";
     };
-  }, [isOpen, tvInterval, resolvedSymbol, isArabic]);
+  }, [
+    isOpen,
+    selectedInterval,
+    resolvedSymbol,
+    isArabic,
+    reloadKey,
+  ]);
 
-  const investingUrl = pairId
-    ? `https://ssltools.investing.com/technical_summary.php?pairs=${encodeURIComponent(
-        String(pairId)
-      )}&curr-name-color=%230059B0&fields=5m,15m,1h,1d&force_lang=1`
-    : null;
+  const selectedLabel =
+    intervals.find((item) => item.value === selectedInterval);
 
   return (
-    <div className="mt-2 min-w-0">
+    <section className="mt-2 min-w-0">
+      {/* SMALL CLOSED BUTTON */}
       <button
         type="button"
         onClick={() => setIsOpen((current) => !current)}
         aria-expanded={isOpen}
-        className="inline-flex items-center gap-2 rounded-md border border-[#b99b55]/35 bg-black/80 px-3 py-2 text-[10px] text-[#d5bb78] transition-all hover:border-[#d5bb78] hover:bg-[#b99b55]/10"
+        className="inline-flex items-center gap-2 rounded-md border border-[#D7B65F]/40 bg-black px-3 py-2 text-[10px] font-medium text-[#D7B65F] transition hover:border-[#D7B65F] hover:bg-[#D7B65F]/10"
       >
-        <span className="text-xs">⌁</span>
+        <span aria-hidden="true">⌁</span>
 
         <span>
-          {isOpen
-            ? isArabic
-              ? "إخفاء التحليل الفني"
-              : "Hide Technical Analysis"
-            : isArabic
-              ? "التحليل الفني"
-              : "Technical Analysis"}
+          {isArabic ? "التحليل الفني" : "Technical Analysis"}
         </span>
 
-        <span className="text-[9px] text-neutral-400">
+        <span className="text-neutral-400">
           {isOpen ? "−" : "+"}
         </span>
       </button>
 
+      {/* EXPANDED PANEL */}
       {isOpen && (
-        <div className="mt-3 space-y-4 rounded-lg border border-[#b99b55]/20 bg-[#080808] p-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="text-right">
-              <h4 className="text-xs font-semibold text-[#d5bb78]">
-                {isArabic ? "التحليل الفني" : "Technical Analysis"}
+        <div className="mt-3 min-w-0 overflow-hidden rounded-lg border border-[#D7B65F]/25 bg-[#080808] p-3">
+          {/* TITLE */}
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <div>
+              <h4 className="text-xs font-bold text-[#D7B65F]">
+                {isArabic
+                  ? "تقييم المؤشرات الفنية"
+                  : "Technical Indicators Rating"}
               </h4>
 
               <p className="mt-1 text-[10px] text-neutral-500">
@@ -125,97 +145,79 @@ export default function TechnicalAnalysisWidget({
             </span>
           </div>
 
-          {investingUrl ? (
-            <div className="min-w-0 overflow-hidden rounded-md border border-white/10 bg-black p-2">
-              <div className="mb-2 text-[10px] text-neutral-400">
-                {isArabic
-                  ? "ملخص المؤشرات - Investing.com"
-                  : "Technical Summary - Investing.com"}
-              </div>
-
-              <iframe
-                title={`Investing.com technical summary ${pairName}`}
-                src={investingUrl}
-                width="100%"
-                height="274"
-                frameBorder="0"
-                scrolling="no"
-                loading="lazy"
-                className="block w-full max-w-full border-0 bg-black"
-              />
-
-              <p className="mt-2 text-[9px] leading-5 text-neutral-500">
-                {isArabic
-                  ? "الفترات: 5 دقائق، 15 دقيقة، ساعة، يوم."
-                  : "Periods: 5 minutes, 15 minutes, 1 hour, 1 day."}
-              </p>
-            </div>
-          ) : (
-            <div className="rounded-md border border-white/10 bg-black p-3">
-              <p className="text-[10px] leading-6 text-neutral-400">
-                {isArabic
-                  ? "لا يتوفر معرف مؤكد لهذا الأصل في Investing.com."
-                  : "No verified Investing.com ID is configured for this asset."}
-              </p>
-            </div>
-          )}
-
-          {resolvedSymbol ? (
-            <div className="min-w-0 overflow-hidden rounded-md border border-white/10 bg-black p-2">
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                <span className="text-[10px] text-neutral-400">
-                  {isArabic
-                    ? "التحليل للفترات الطويلة"
-                    : "Long-term Technical Analysis"}
-                </span>
-
-                <div className="flex items-center gap-1">
-                  <button
-                    type="button"
-                    onClick={() => setTvInterval("1W")}
-                    className={`rounded px-3 py-1.5 text-[10px] transition-colors ${
-                      tvInterval === "1W"
-                        ? "border border-[#c9ad68]/60 bg-[#c9ad68]/15 text-[#e2c77f]"
-                        : "border border-white/10 text-neutral-400 hover:text-white"
-                    }`}
-                  >
-                    {isArabic ? "أسبوعي" : "Weekly"}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setTvInterval("1M")}
-                    className={`rounded px-3 py-1.5 text-[10px] transition-colors ${
-                      tvInterval === "1M"
-                        ? "border border-[#c9ad68]/60 bg-[#c9ad68]/15 text-[#e2c77f]"
-                        : "border border-white/10 text-neutral-400 hover:text-white"
-                    }`}
-                  >
-                    {isArabic ? "شهري" : "Monthly"}
-                  </button>
-                </div>
-              </div>
-
-              <div
-                ref={tradingViewRef}
-                className="min-h-[220px] w-full overflow-hidden"
-              />
-            </div>
-          ) : (
-            <p className="text-[10px] text-neutral-400">
-              {isArabic
-                ? "لم يتم تحديد رمز TradingView لهذا الأصل."
-                : "No TradingView symbol is configured for this asset."}
+          {/* TIMEFRAME SELECTOR */}
+          <div className="mb-3">
+            <p className="mb-2 text-[10px] text-neutral-500">
+              {isArabic ? "الفترة الزمنية" : "Timeframe"}
             </p>
+
+            <div className="flex gap-1.5 overflow-x-auto pb-1">
+              {intervals.map((item) => {
+                const active = selectedInterval === item.value;
+
+                return (
+                  <button
+                    key={item.value}
+                    type="button"
+                    onClick={() => {
+                      setSelectedInterval(item.value);
+                      setReloadKey((value) => value + 1);
+                    }}
+                    aria-pressed={active}
+                    className={`shrink-0 rounded-md border px-3 py-2 text-[10px] transition ${
+                      active
+                        ? "border-[#D7B65F] bg-[#D7B65F]/15 text-[#E7CA80]"
+                        : "border-white/10 bg-black text-neutral-400 hover:border-[#D7B65F]/50 hover:text-[#D7B65F]"
+                    }`}
+                  >
+                    {isArabic ? item.ar : item.en}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* SELECTED PERIOD */}
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-[10px] text-neutral-500">
+              {isArabic ? "التقييم الحالي" : "Current rating"}
+            </span>
+
+            <span className="text-[10px] font-semibold text-[#D7B65F]">
+              {isArabic
+                ? selectedLabel?.ar
+                : selectedLabel?.en}
+            </span>
+          </div>
+
+          {/* TRADINGVIEW WIDGET */}
+          {resolvedSymbol ? (
+            <div className="min-w-0 overflow-hidden rounded-md border border-white/10 bg-[#131722]">
+              <div
+                ref={widgetRef}
+                className="min-h-[190px] w-full overflow-hidden"
+              />
+            </div>
+          ) : (
+            <div className="rounded-md border border-white/10 bg-black p-4">
+              <p className="text-xs text-neutral-400">
+                {isArabic
+                  ? "لم يتم تحديد رمز هذا الأصل في TradingView."
+                  : "No TradingView symbol has been configured for this asset."}
+              </p>
+            </div>
           )}
 
-          <p className="text-[9px] leading-5 text-neutral-500">
-            {isArabic
-              ? "المؤشرات الفنية مقدمة من مصادر خارجية، ولا تضمن اتجاه السوق."
-              : "Technical indicators are provided by external sources and do not guarantee market direction."}
-          </p>
+          {/* SOURCE NOTE */}
+          <div className="mt-3 border-t border-white/10 pt-3">
+            <p className="text-[9px] leading-6 text-neutral-500">
+              {isArabic
+                ? "التقييم صادر عن TradingView ويعكس المؤشرات الفنية للفترة المختارة. قد يتغير مع حركة السوق، ولا يمثل ضماناً أو توصية شخصية."
+                : "The rating is provided by TradingView and reflects technical indicators for the selected timeframe. It may change with market movements and is not a guarantee or personal recommendation."}
+            </p>
+          </div>
         </div>
       )}
-    </div>
+    </section>
   );
 }
