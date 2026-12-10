@@ -12,15 +12,12 @@ export default function SiteChrome({
   children: ReactNode;
 }) {
   const pathname = usePathname();
-
-  // الصفحة الرئيسية تمتلك Header و Footer خاصين بها
   const isHomePage = pathname === "/";
 
   if (isHomePage) {
     return <>{children}</>;
   }
 
-  // بقية صفحات الموقع تستخدم التصميم المشترك
   return (
     <>
       <Header />
