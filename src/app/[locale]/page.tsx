@@ -240,12 +240,6 @@ export default async function HomePage({ params }: Props) {
               FINANCIAL MARKETS · ECONOMY · INSIGHT
             </span>
 
-            <Link
-              href="/markets"
-              className="rounded-full border border-[#B69A68]/60 px-3 py-2 text-[11px] text-[#D0B47D] transition hover:bg-[#B69A68]/10 sm:px-4 sm:text-xs"
-            >
-              {isArabic ? "استكشف الأسواق" : "Explore Markets"}
-            </Link>
           </div>
 
           {/* HERO */}
@@ -301,22 +295,15 @@ export default async function HomePage({ params }: Props) {
                   : "From global markets to advanced analysis, discover a professional platform designed to give you a broader perspective."}
               </p>
 
-              <Link
-                href="/markets"
-                className="mt-7 inline-flex items-center gap-4 rounded-full border border-[#B69A68]/70 px-5 py-3 text-sm text-[#D0B47D] transition duration-300 hover:bg-[#B69A68]/10 sm:px-6"
-              >
-                {isArabic ? "اكتشف الأسواق" : "Explore Markets"}
-                <span aria-hidden="true">
-                  {isArabic ? "←" : "→"}
-                </span>
-              </Link>
             </div>
 
-            {/* LOGO IN THE EMPTY CORNER */}
+            {/* LOGO */}
 
             <div
               className={`pointer-events-none absolute bottom-7 z-10 flex items-end ${
-                isArabic ? "left-5 sm:left-8 md:left-10" : "right-5 sm:right-8 md:right-10"
+                isArabic
+                  ? "left-5 sm:left-8 md:left-10"
+                  : "right-5 sm:right-8 md:right-10"
               }`}
             >
               <img
@@ -353,31 +340,21 @@ export default async function HomePage({ params }: Props) {
                 `}
               >
 
-                {/* NUMBER */}
-
                 <span className="absolute top-5 text-[10px] tracking-[0.25em] text-[#B69A68]/55">
                   {item.number}
                 </span>
-
-                {/* ICON */}
 
                 <div className="mb-4 text-[#C4A875] transition duration-300 group-hover:-translate-y-1 group-hover:text-[#D5BB8C]">
                   <SectionIcon name={item.icon} />
                 </div>
 
-                {/* TITLE */}
-
                 <h2 className="text-lg font-medium text-[#D2B783] transition group-hover:text-[#E4D1A8] md:text-xl">
                   {isArabic ? item.title : item.english}
                 </h2>
 
-                {/* DESCRIPTION */}
-
                 <p className="mt-3 max-w-[230px] text-xs leading-6 text-gray-400 md:text-sm">
                   {isArabic ? item.description : item.descriptionEn}
                 </p>
-
-                {/* SUBTLE ACCENT */}
 
                 <span className="mt-5 h-px w-14 bg-gradient-to-r from-transparent via-[#B69A68]/60 to-transparent transition-all duration-300 group-hover:w-24" />
 
